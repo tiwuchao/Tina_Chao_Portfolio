@@ -6,7 +6,7 @@ A watercolor highway portfolio. Live at https://tinawuchao.com/ (the old address
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The homepage: hero, the five case study cards, the highway, Studio, About in short, and contact |
+| `index.html` | The homepage: hero, the case study cards, the More work tiles (Songbird Cafe, plus Tick-Tock, which links out to the SI 526 team site), the highway, Studio, About in short, and contact |
 | `about.html` | The About page: gift tags, songs, the record player, Evergreen, photographs |
 | `in2being.html` | in2being case study |
 | `argus.html` | Argus Farm Stop case study |
