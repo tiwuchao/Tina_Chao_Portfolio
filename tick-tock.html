@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tick-Tock case study · Tina Wu Chao</title>
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16.png?v=3">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png?v=3">
+<meta name="description" content="Tick-Tock, a presentation timer for students: plan a talk section by section, rehearse handoffs between speakers, and see where the time went. Five sprints, three rounds of testing, and the research and code I contributed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tina Wu Chao">
+<meta property="og:title" content="Tick-Tock · a UX case study by Tina Wu Chao">
+<meta property="og:description" content="A presentation timer for students: plan each section, rehearse speaker handoffs, and see where the time went.">
+<meta property="og:url" content="https://tinawuchao.com/tick-tock.html">
+<meta property="og:image" content="https://tinawuchao.com/images/og/tick-tock.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tick-Tock title card: Less time worrying about time, beside a yellow timer dial">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nanum+Pen+Script&family=Overpass:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="css/site.css?v=20261111d">
+<style>
+  .tt-phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 3vw, 40px); flex-wrap: wrap; }
+  .tt-phones .shot-mat { flex: 0 1 var(--w, 210px); min-width: 0; }
+  .tt-phones .shot-mat::before { width: 60px; height: 22px; top: -10px; }
+  .tt-phones figure { margin: 0; flex: 0 1 var(--w, 210px); min-width: 0; display: grid; gap: 8px; }
+  .tt-phones figure .shot-mat { flex: none; }
+  @media (max-width: 640px) {
+    .tt-phones { gap: 14px; }
+    .tt-phones > .shot-mat, .tt-phones > figure { flex: 0 1 calc(50% - 7px); }
+  }
+  .tt-tag { font-weight: 800; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); text-align: center; }
+  .tt-tag.before { color: var(--ink-soft); }
+  .tt-mine { margin-top: clamp(28px, 4vw, 40px); }
+
+  /* the marketing video, matted like the screenshots */
+  .tt-film { max-width: 900px; margin-inline: auto; }
+  .tt-film video { display: block; width: 100%; height: auto; border-radius: 3px; background: #153359; }
+
+  /* numbers row */
+  .tt-tally { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .tt-tally li { display: grid; gap: 2px; align-content: start; padding: 14px 16px 16px; border-top: 3px solid var(--orange); background: rgba(253, 251, 246, .7); }
+  .tt-tally b { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; color: var(--rust); }
+  .tt-tally span { color: var(--ink-soft); font-size: var(--t-s); line-height: 1.4; }
+  .tt-tally .mine { border-top-color: var(--teal); }
+  .tt-tally .mine b { color: var(--teal); }
+  @media (max-width: 760px) { .tt-tally { grid-template-columns: 1fr 1fr; } }
+
+  /* tables */
+  .tt-built td:first-child { font-weight: 800; }
+  .tt-built td:first-child span { display: block; font-weight: 400; color: var(--ink-soft); font-size: var(--t-s); }
+  .tt-built td:nth-child(3) { color: var(--ink-soft); }
+  .tt-changed td:nth-child(2) { font-weight: 800; color: var(--rust); white-space: nowrap; }
+  .tt-changed td:nth-child(3) { font-weight: 800; color: var(--teal); }
+
+  /* before/after time readout */
+  .tt-readout { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: .4rem 0 1rem; }
+  .tt-readout .old { font-family: var(--f-display); font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--ink-soft); }
+  .tt-readout .old s { text-decoration-color: var(--orange); text-decoration-thickness: 3px; }
+  .tt-readout .new { font-family: var(--f-display); font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--teal); }
+  .tt-readout svg { width: 56px; height: 28px; flex: none; }
+
+  /* story points chart, painted-paper style */
+  .tt-sprints { margin: 1.6rem 0 0; padding: clamp(18px, 3vw, 28px); background: rgba(253, 251, 246, .7); border-top: 3px solid var(--teal); }
+  .tt-sprints h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.35rem; margin: 0 0 .3rem; }
+  .tt-legend { display: flex; gap: 18px; margin: 0 0 1rem; padding: 0; list-style: none; font-size: var(--t-s); color: var(--ink-soft); font-weight: 600; }
+  .tt-legend li { display: flex; align-items: center; gap: 7px; }
+  .tt-legend i { width: 22px; height: 10px; border-radius: 2px; display: inline-block; }
+  .tt-legend .pl, .tt-bar.pl i { background: #c9cfd0; }
+  .tt-legend .dn, .tt-bar.dn i { background: var(--orange); }
+  .tt-row { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 6px 18px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .tt-row:last-child { border-bottom: 0; }
+  .tt-row .lbl b { display: block; font-weight: 800; }
+  .tt-row .lbl span { color: var(--ink-soft); font-size: var(--t-s); line-height: 1.35; }
+  .tt-bars { display: grid; gap: 5px; }
+  .tt-bar { display: flex; align-items: center; gap: 8px; font-size: var(--t-s); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .tt-bar i { display: block; height: 12px; width: calc(var(--p) * 1%); min-width: 4px; border-radius: 2px; max-width: calc(100% - 36px); }
+  .tt-bar.dn { color: var(--rust); }
+  .tt-bar.pl { color: var(--ink-soft); }
+  @media (max-width: 560px) { .tt-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc-road" x="-15%" y="-2%" width="130%" height="104%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="10" xChannelSelector="R" yChannelSelector="G" result="wet"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="grainA"/>
+      <feComposite in="wet" in2="grainA" operator="in" result="mottled"/>
+      <feGaussianBlur in="mottled" stdDeviation=".5"/>
+    </filter>
+    <symbol id="arrow-out" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="./"><img class="seal" src="images/seal.png" alt="" width="256" height="256"><span>Tina Wu Chao</span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="./#work" aria-current="true">Work</a></li>
+    <li><a href="./#process">Process</a></li>
+    <li><a href="./#studio">Studio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="Tina-Chao-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></li>
+    <li><a class="hello" href="./#contact">Say hello</a></li>
+  </ul>
+</nav>
+
+<main id="tick-tock" class="view subpage cs">
+  <header class="wrap cs-head" data-toc="Overview">
+    <a class="back" href="./#work">← Back to all entrances</a>
+    <div class="entry-sign">
+      <span class="sign tab"><span class="tabtext">Team project · 2026</span></span>
+      <span class="sign"><span class="big">Tick-Tock</span></span>
+    </div>
+    <h1 class="cs-title">So the last speaker isn't the one who pays for a long intro</h1>
+    <p class="cs-lede">A presentation timer for students. Plan a talk section by section, rehearse the handoffs between speakers, and see exactly where the time went, while there's still time to practice.</p>
+  </header>
+
+  <div class="wrap">
+    <figure class="shot">
+      <div class="shot-mat tt-film">
+        <video controls playsinline preload="none" poster="images/tt-video-poster.webp" width="1920" height="1080" aria-label="Tick-Tock marketing video: how to plan, rehearse and present">
+          <source src="media/tick-tock.mp4" type="video/mp4">
+          <track kind="captions" src="media/tick-tock.en.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <figcaption>Our 2:20 marketing video, which Sanvika and I made for the final showcase. Captions are on the CC button. <a href="https://www.youtube.com/watch?v=T1aIQXVKVPw" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
+    </figure>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Team of 4. I owned the UX work (ideation, wireframes, prototypes), wrote the Presentation Mode epic, built my Sprint 3 tickets in code, did half of the competitor and community research, and made the marketing video with Sanvika.</dd></div>
+      <div><dt>When</dt><dd>Class project · September to December 2026 · SI 526</dd></div>
+      <div><dt>Platform</dt><dd>Mobile-first web app: React, TypeScript, and Vite, hosted on Vercel</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Figma Make, Jira, GitHub, Google Slides, AI-assisted coding</dd></div>
+    </dl>
+    <p class="cs-links">
+      <a href="https://si-526-team-3-git-feature-sprint-4-zshijie-9188s-projects.vercel.app/" target="_blank" rel="noopener">Try the working build ↗</a>
+      <a href="https://zshijie-msi.github.io/SI-526-Portfolio/" target="_blank" rel="noopener">Team site ↗</a>
+      <a href="https://github.com/zshijie-msi/SI-526-TEAM-3" target="_blank" rel="noopener">Code on GitHub ↗</a>
+    </p>
+
+    <section class="inshort" aria-label="In short">
+      <div><p class="hand">the problem</p><p>Students rehearse with a stopwatch. It tells them the total, not which part ran long. In a group talk, the last speaker ends up absorbing everyone else's extra time.</p></div>
+      <div><p class="hand">what we did</p><p>Student interviews, five sprints in Jira, three rounds of usability testing, and a study of 82 product reviews and 28 community posts. I covered 62 of those reviews and 20 of the posts.</p></div>
+      <div><p class="hand">the result</p><p>A working build with section timing, group handoffs, autosave, and optional AI coaching. Testing changed it twice: autosave after a tester couldn't find their draft, and a plain countdown after a tester had to do math mid-talk.</p></div>
+    </section>
+
+    <div class="cs-quote cs-thesis">
+      <p class="hand">overview</p>
+      <p>A stopwatch tells you how long you've talked. It doesn't tell you where the time went.</p>
+    </div>
+
+    <dl class="myrole-grid tt-mine">
+      <div><dt>What I designed</dt><dd>The early ideation, wireframes, and prototypes, and the Presentation Mode epic in Jira: a screen for the real talk, kept separate from rehearsal.</dd></div>
+      <div><dt>What I built</dt><dd>My Sprint 3 tickets, in the team's code: autosaved drafts, group speaker setup, complete vs. incomplete rehearsals, display options with a live preview, and a manual QA checklist.</dd></div>
+      <div><dt>What I researched</dt><dd>62 reviews of 11 timing and speech-coach tools and 20 community posts, coded and counted, then turned into prioritized changes for the developers.</dd></div>
+      <div><dt>What I presented</dt><dd>The marketing video with Sanvika, and the final presentation's top delivered backlog items and agile journey slides.</dd></div>
+    </dl>
+  </div>
+
+  <!-- MILE 1 -->
+  <section class="wrap mile" aria-labelledby="tt1">
+    <span class="sign mile-tab"><span class="tabtext">Mile 1 · Sit with the problem</span></span>
+    <h2 id="tt1">The intro runs long, and the last speaker pays for it</h2>
+    <div class="prose"><p>Students practice presentations all the time, for class, for group projects, for pitches. Most use their phone's stopwatch. When the total comes out long, they don't know which part to cut. In a group, nobody owns the overrun, and the last speaker is the one who has to rush.</p></div>
+    <div class="cs-quote">
+      <p class="hand">how might we</p>
+      <p>How might we help students see which part of a talk runs long, while there's still time to practice it?</p>
+    </div>
+    <div class="aside-card honest sb-scope">
+      <p class="hand">what made this one different</p>
+      <dl>
+        <div><dt>Real sprints</dt><dd>We ran the class like a product team: a Jira backlog by epic, story points, a sprint review and retro every cycle, five sprints in all.</dd></div>
+        <div><dt>Design and code in the same hands</dt><dd>I started in Figma, then in Sprint 3 took my own tickets into the codebase, branching from the team's base and uploading the changes myself.</dd></div>
+        <div><dt>Groups, not just solo</dt><dd>Early research pointed us toward group talks, so speakers and handoffs became part of the core app, not an add-on.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- MILE 2 -->
+  <section class="wrap mile" aria-labelledby="tt2">
+    <span class="sign mile-tab"><span class="tabtext">Mile 2 · Listen to real people</span></span>
+    <h2 id="tt2">We asked students, then read what other presenters had already said</h2>
+    <ul class="methods">
+      <li><b>Student interviews</b><span>Sprint 0: how students and faculty practice and pace talks. I analyzed them with a synthesis template from my product discovery class.</span></li>
+      <li><b>Product strategy canvas</b><span>Goal, target group, needs, competitors, and the adoption and retention journey, so the backlog had a reason behind every epic.</span></li>
+      <li><b>Competitor review mining</b><span>I coded 62 public reviews of 11 tools: simple phone timers, agenda and stage timers, and AI speech coaches.</span></li>
+      <li><b>Community mining</b><span>I coded 20 forum and Reddit posts where people described how they actually keep time. Sanvika covered the rest, and she combined both halves.</span></li>
+      <li><b>Usability testing</b><span>Three rounds, starting in Sprint 2, each with set tasks on a phone-width build.</span></li>
+    </ul>
+    <ul class="tt-tally" aria-label="Research by the numbers">
+      <li><b>82</b><span>product reviews, team total</span></li>
+      <li><b>28</b><span>community posts, team total</span></li>
+      <li class="mine"><b>62 + 20</b><span>reviews and posts I coded</span></li>
+      <li><b>3</b><span>rounds of usability testing</span></li>
+    </ul>
+  </section>
+
+  <!-- MILE 3 -->
+  <section class="wrap mile" aria-labelledby="tt3">
+    <span class="sign mile-tab"><span class="tabtext">Mile 3 · Find the insight</span></span>
+    <h2 id="tt3">Time doesn't run out at the end. It leaks out section by section.</h2>
+    <div class="prose"><p>What I found in the reviews and posts, by how often it came up:</p></div>
+    <ol class="six">
+      <li><b>Simple wins</b><span>“Fast to set up” was the most-praised quality, in 18 of 62 reviews.</span></li>
+      <li><b>Reliability is the dealbreaker</b><span>The top complaint, in 9 of 62: cues that didn't fire, dropped connections, crashes.</span></li>
+      <li><b>Time drifts by section</b><span>5 posts described overspending early and rushing the end. 5 more described later speakers getting squeezed.</span></li>
+    </ol>
+    <div class="split even">
+      <div class="aside-card">
+        <p class="hand">people already work around it</p>
+        <p>Posters used rules of thumb, a friend holding up fingers, or timers they built themselves. 13 reviews talked about cue settings, and fixed warning stages were a common gripe.</p>
+      </div>
+      <div class="aside-card honest">
+        <p class="hand">a warning about AI</p>
+        <p>People valued AI feedback after a rehearsal, but called it harsh or distracting when it popped up live. That's why the coach in Tick-Tock stays optional.</p>
+      </div>
+    </div>
+    <ul class="prio" aria-label="What we built the app around">
+      <li><span class="prio-tag">Focus</span><b>Sections, not one stopwatch</b><span>Every section gets its own target, so a long intro shows up as a long intro</span></li>
+      <li><span class="prio-tag">Focus</span><b>Handoffs between speakers</b><span>The rehearsal screen always shows who's talking and who's next</span></li>
+      <li><span class="prio-tag">Focus</span><b>A timer that never breaks</b><span>The timer works without a microphone or AI, checked before every release</span></li>
+    </ul>
+  </section>
+
+  <!-- THE DESIGN -->
+  <section class="wrap mile" aria-labelledby="tt4" data-toc="The app">
+    <span class="sign mile-tab"><span class="tabtext">The app</span></span>
+    <h2 id="tt4">Plan it, rehearse it, see where it went, then present</h2>
+
+    <article class="concept">
+      <h3><span class="num">Plan</span>Give every section its own time and speaker</h3>
+      <p>Set a total, break it into sections, and assign speakers. The review screen shows each handoff and how much time each person has before anyone starts talking.</p>
+      <figure class="shot">
+        <div class="tt-phones">
+          <a class="shot-mat zoom" style="--w:230px" href="images/tt-plan.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-plan-top.webp" alt="Group setup for a Campus Shuttle Pitch: a two-minute total target, two speakers, Maya and Jordan, each with one minute, and an Autosaved label." width="786" height="1705" loading="lazy"></a>
+          <a class="shot-mat zoom" style="--w:230px" href="images/tt-order.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-order-top.webp" alt="Plan review showing both handoffs between Maya and Jordan and one minute for each speaker." width="786" height="1705" loading="lazy"></a>
+        </div>
+        <figcaption>Group setup, then the plan review. Tap either screen to see all of it.</figcaption>
+      </figure>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Rehearse</span>Practice the handoff, not just the words</h3>
+      <p>During a run-through, the current speaker is the biggest thing on screen and “Up next” sits right below, so the group practices passing it on.</p>
+      <figure class="shot">
+        <div class="tt-phones">
+          <figure style="--w:210px"><a class="shot-mat zoom" href="images/tt-rehearse.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-rehearse.webp" alt="Maya rehearses the intro with 24 seconds left in the section. Jordan is up next." width="786" height="1706" loading="lazy"></a><span class="tt-tag">Maya's turn</span></figure>
+          <figure style="--w:210px"><a class="shot-mat zoom" href="images/tt-jordan.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-jordan.webp" alt="Jordan rehearses How it runs. Maya is up next." width="786" height="1706" loading="lazy"></a><span class="tt-tag">After the handoff</span></figure>
+        </div>
+      </figure>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Results and Present</span>See where it went, then glance at what's left</h3>
+      <p>Results compare each section with its target. Present Mode is the screen for the real talk: one big countdown, who's next, and nothing else unless you ask for it.</p>
+      <figure class="shot">
+        <div class="tt-phones">
+          <figure style="--w:200px"><a class="shot-mat zoom" href="images/tt-results.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-results-top.webp" alt="Your pacing: 54 seconds of a two-minute target, 1:06 under, with feedback and a breakdown by section below." width="786" height="1705" loading="lazy"></a><span class="tt-tag">Results</span></figure>
+          <figure style="--w:200px"><a class="shot-mat zoom" href="images/tt-ready.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-ready.webp" alt="Ready to present: three sections in order and a two-minute total." width="786" height="1755" loading="lazy"></a><span class="tt-tag">Ready</span></figure>
+          <figure style="--w:200px"><a class="shot-mat zoom" href="images/tt-talk.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-talk.webp" alt="Present Mode shows 19 seconds left in the intro, an AI Sync Cues button, and Jordan as the next speaker." width="845" height="1704" loading="lazy"></a><span class="tt-tag">Present</span></figure>
+        </div>
+      </figure>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Optional AI coaching</span>Built by my teammates, kept optional on purpose</h3>
+      <p>In Sprint 4 my teammates added an AI coach: it suggests section times from a script, flags vague wording after a rehearsal, and can give short live cues. My research said live AI can feel harsh or distracting, so every piece of it is opt-in, and the timer runs fine without it.</p>
+      <div class="split even">
+        <figure class="shot" style="margin:0"><a class="shot-mat zoom" href="images/tt-ai-plan.webp" target="_blank" rel="noopener" title="Open the full-size screen"><img src="images/tt-ai-plan.webp" alt="AI section plan: two minutes split into 40 seconds to introduce the shuttle and 80 seconds for the schedule and stops." width="900" height="720" loading="lazy"></a><figcaption>Plan your time from a script.</figcaption></figure>
+        <figure class="shot" style="margin:0"><a class="shot-mat zoom" href="images/tt-feedback.webp" target="_blank" rel="noopener" title="Open the full-size screen"><img src="images/tt-feedback.webp" alt="AI rehearsal feedback: the speaker said the shuttle runs regularly in the evening, and the coach suggests saying it runs every 30 minutes starting at 9 p.m." width="876" height="609" loading="lazy"></a><figcaption>Swap vague wording for the real detail.</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- SPRINT 3 CODE -->
+  <section class="wrap mile" aria-labelledby="tt5" data-toc="What I built">
+    <span class="sign mile-tab"><span class="tabtext">What I built</span></span>
+    <h2 id="tt5">Sprint 3: taking my tickets from Figma into the code</h2>
+    <div class="prose"><p>In Sprint 3 I implemented my assigned Jira tickets myself. I branched from the team's Sprint 2 base, built the changes, uploaded them to our GitHub repo, and wrote a manual QA checklist so anyone on the team could test them on a phone-width screen.</p></div>
+    <table class="cs-table tt-built">
+      <caption class="sr-only">What I built in Sprint 3, and why</caption>
+      <thead><tr><th scope="col">Ticket</th><th scope="col">What I built</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Ticket">Autosave<span>User Story 12</span></td><td data-label="What I built">Drafts save as you type, separately for solo and group, with “Continue where you left off” and a check before replacing a draft</td><td data-label="Why">A Sprint 2 tester left setup and couldn't find their work</td></tr>
+        <tr><td data-label="Ticket">Group speakers<span>SCRUM-149, 125, 126, 152</span></td><td data-label="What I built">Add and remove speakers, “Unassigned” sections, and each speaker's total time on every screen</td><td data-label="Why">Testers found the speaker list confusing</td></tr>
+        <tr><td data-label="Ticket">Complete vs. incomplete<span>SCRUM-153</span></td><td data-label="What I built">Results say whether you finished, and mark sections as ended here, not reached, or skipped</td><td data-label="Why">An early stop shouldn't look like a perfect run</td></tr>
+        <tr><td data-label="Ticket">Display options<span>SCRUM-134, 156</span></td><td data-label="What I built">Simple, Section time, or Everything, with a live preview built from your real first section</td><td data-label="Why">So people can predict what each option will change</td></tr>
+        <tr><td data-label="Ticket">Saving<span>SCRUM-160, User Story 11</span></td><td data-label="What I built">“Save setup” everywhere, with a message that says exactly what was stored</td><td data-label="Why">So nobody assumes their timing results were saved too</td></tr>
+      </tbody>
+    </table>
+    <div class="split sb-drove">
+      <div class="aside-card">
+        <p class="hand">it held up in the retest</p>
+        <p>In the Sprint 3 retest, a participant changed their “Main Idea” section from 40 to 50 seconds, left, and came back. The edit was still there. Autosave, group speakers, and complete vs. incomplete results are all still in the final build.</p>
+      </div>
+      <figure class="shot" style="margin:0"><a class="shot-mat zoom" style="max-width:200px;margin-inline:auto" href="images/tt-library.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-library.webp" alt="An autosaved two-minute group draft with three sections and a Continue button." width="786" height="1704" loading="lazy"></a></figure>
+    </div>
+  </section>
+
+  <!-- MILE 4 -->
+  <section class="wrap mile" aria-labelledby="tt6">
+    <span class="sign mile-tab"><span class="tabtext">Mile 4 · Admit what I got wrong</span></span>
+    <h2 id="tt6">Hiding the time made it harder, not calmer</h2>
+    <div class="prose"><p>My Sprint 3 tickets also included Quiet View, a calmer Present screen that hid the numbers unless you tapped. The idea was to lower the pressure while you talk.</p><p>Testing said otherwise. A tester saw “0:01 / 0:20” and had to subtract in their head, in the middle of speaking.</p></div>
+    <ul class="stickies two" aria-label="What the tester said">
+      <li class="sticky s1" style="--r:-1.2deg"><p>“I had to work out that I had 19 seconds left.”</p><span class="sticky-cite">Sprint 3 tester, in Quiet View</span></li>
+    </ul>
+    <div class="tt-readout" aria-label="Before: 0:01 of 0:20. After: 0:19 left.">
+      <span class="old"><s>0:01 / 0:20</s></span>
+      <svg viewBox="0 0 80 40" aria-hidden="true"><path d="M4 22 C 24 10, 46 30, 70 18 M60 10 L71 18 L61 27" fill="none" stroke="#a64d2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="new">0:19 left</span>
+    </div>
+    <div class="split even">
+      <div class="aside-card">
+        <p class="hand">what changed</p>
+        <p>In Sprint 4 the team simplified Present Mode. Quiet View went away, and the screen shows the time left in one big number. The AI cues became optional instead of always on.</p>
+      </div>
+      <div class="aside-card honest">
+        <p class="hand">what I learned</p>
+        <p>Less information isn't the same as less effort. A calm screen still has to answer the one question a presenter has: how long do I have?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MILE 5 -->
+  <section class="wrap mile" aria-labelledby="tt7">
+    <span class="sign mile-tab"><span class="tabtext">Mile 5 · Make it work for them</span></span>
+    <h2 id="tt7">Turning research into tickets developers could act on</h2>
+    <div class="prose"><p>Findings don't help if they stay in a doc. I wrote a developer handoff that checked each finding against the Sprint 4 code and scope, and gave every change a priority and acceptance criteria.</p></div>
+    <table class="cs-table tt-changed">
+      <caption class="sr-only">What we saw, where it came from, and what changed</caption>
+      <thead><tr><th scope="col">What we saw</th><th scope="col">Source</th><th scope="col">What changed</th></tr></thead>
+      <tbody>
+        <tr><td data-label="What we saw">A tester left setup and couldn't find their draft</td><td data-label="Source">Sprint 2 test</td><td data-label="What changed">Autosave and a way back to drafts (my Sprint 3 build)</td></tr>
+        <tr><td data-label="What we saw">A tester did math to find the time left</td><td data-label="Source">Sprint 3 test</td><td data-label="What changed">One big countdown in Present Mode</td></tr>
+        <tr><td data-label="What we saw">Going over time has to be obvious at a glance</td><td data-label="Source">My handoff, P1</td><td data-label="What changed">A visible “Overtime” label on the timer</td></tr>
+        <tr><td data-label="What we saw">Some AI requests failed, and timers that break are the top complaint in reviews</td><td data-label="Source">Sprint 4 retro, my review mining</td><td data-label="What changed">A release check that the timer works without a mic or AI</td></tr>
+        <tr><td data-label="What we saw">Live AI feedback feels harsh or distracting</td><td data-label="Source">My review mining, Sprint 3 test</td><td data-label="What changed">Every AI feature is opt-in</td></tr>
+      </tbody>
+    </table>
+    <figure class="shot">
+      <div class="tt-phones">
+        <figure style="--w:210px"><a class="shot-mat zoom" href="images/tt-late.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/tt-late.webp" alt="The rehearsal timer shows two seconds of overtime while the microphone is off." width="786" height="1706" loading="lazy"></a><span class="tt-tag">Overtime, mic off</span></figure>
+      </div>
+      <figcaption>Two seconds over, with the microphone off: the timer still works and says so plainly.</figcaption>
+    </figure>
+    <p class="still">Not everything made the final scope. Keeping the screen awake during a talk, one of my P1 changes, didn't make it in, and alert settings, per-speaker balance, and rehearsing a single section were left out for time. They're the first things I'd pick up next.</p>
+  </section>
+
+  <!-- DELIVERY -->
+  <section class="wrap mile" aria-labelledby="tt8" data-toc="How we worked">
+    <span class="sign mile-tab"><span class="tabtext">How we worked</span></span>
+    <h2 id="tt8">Five sprints, and what each retro changed</h2>
+    <ul class="tt-tally" aria-label="Delivery by the numbers">
+      <li><b>5</b><span>sprints, Sprint 0 to Sprint 4</span></li>
+      <li><b>119</b><span>Jira work items</span></li>
+      <li><b>175</b><span>story points completed</span></li>
+      <li><b>4</b><span>people: Zihe, Bruce, Sanvika, and me</span></li>
+    </ul>
+    <figure class="tt-sprints">
+      <h3>Story points, planned vs. completed</h3>
+      <ul class="tt-legend" aria-hidden="true"><li><i class="pl"></i>Planned</li><li><i class="dn"></i>Completed</li></ul>
+      <div class="tt-row" role="group" aria-label="Sprint 0, student interviews: 12 planned, 12 completed"><div class="lbl"><b>Sprint 0</b><span>Student interviews</span></div><div class="tt-bars" aria-hidden="true"><div class="tt-bar pl"><i style="--p:27.9"></i>12</div><div class="tt-bar dn"><i style="--p:27.9"></i>12</div></div></div>
+      <div class="tt-row" role="group" aria-label="Sprint 1, solo and group timers: 20 planned, 37 completed"><div class="lbl"><b>Sprint 1</b><span>Solo and group timers</span></div><div class="tt-bars" aria-hidden="true"><div class="tt-bar pl"><i style="--p:46.5"></i>20</div><div class="tt-bar dn"><i style="--p:86"></i>37</div></div></div>
+      <div class="tt-row" role="group" aria-label="Sprint 2, six usability tests: 43 planned, 43 completed"><div class="lbl"><b>Sprint 2</b><span>Six usability tests</span></div><div class="tt-bars" aria-hidden="true"><div class="tt-bar pl"><i style="--p:100"></i>43</div><div class="tt-bar dn"><i style="--p:100"></i>43</div></div></div>
+      <div class="tt-row" role="group" aria-label="Sprint 3, role swaps and autosave: 43 planned, 41 completed"><div class="lbl"><b>Sprint 3</b><span>Role swaps and autosave</span></div><div class="tt-bars" aria-hidden="true"><div class="tt-bar pl"><i style="--p:100"></i>43</div><div class="tt-bar dn"><i style="--p:95.3"></i>41</div></div></div>
+      <div class="tt-row" role="group" aria-label="Sprint 4, simpler controls and AI coaching: 31 planned, 42 completed"><div class="lbl"><b>Sprint 4</b><span>Simpler controls and AI coaching</span></div><div class="tt-bars" aria-hidden="true"><div class="tt-bar pl"><i style="--p:72.1"></i>31</div><div class="tt-bar dn"><i style="--p:97.7"></i>42</div></div></div>
+    </figure>
+    <ol class="six">
+      <li><b>Size the sprint</b><span>We planned 20 points in Sprint 1 and finished 37, so we started using a capacity calculator.</span></li>
+      <li><b>One base branch</b><span>When we swapped roles in Sprint 3, code split across branches. We agreed on one base per sprint and reviewed tasks together.</span></li>
+      <li><b>Findings become tickets</b><span>Test findings went straight into Jira, so the handoff confusion got its own tested fix.</span></li>
+    </ol>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="wrap mile" aria-labelledby="ttOut" data-toc="Results">
+    <h2 id="ttOut">What this project showed</h2>
+    <div class="prose"><p>Section timing held up. The reviews, the posts, and our testers all pointed the same way: time leaks out early in a talk, and the end pays for it. The bigger lesson was about calm. The screen that helps most while you speak isn't the one that shows the least. It's the one that answers your question in one glance.</p><p>For me, this project was about taking my own tickets past Figma and into the code, then seeing them through testing. It's a working build, not a released product, and you can <a href="https://si-526-team-3-git-feature-sprint-4-zshijie-9188s-projects.vercel.app/" target="_blank" rel="noopener">try it here ↗</a>.</p></div>
+    <div class="recs">
+      <div>
+        <p class="hand">what I'd build next</p>
+        <ul>
+          <li>Keep the screen awake during a talk, the P1 change that didn't make it in</li>
+          <li>Show each speaker's balance after a group rehearsal</li>
+          <li>Let people rehearse one section on its own</li>
+        </ul>
+      </div>
+      <div>
+        <p class="hand">what I'd do differently</p>
+        <ul>
+          <li>Test a risky idea like Quiet View on paper before building it</li>
+          <li>Agree on a branch base before the first line of code each sprint</li>
+          <li>Open every forum post myself before quoting it, not just the search snippet</li>
+        </ul>
+      </div>
+    </div>
+    <p class="still">AI use: I used Claude (Anthropic) to help code my Sprint 3 tickets, code and count the reviews and community posts, write the developer handoff, and draft this write-up. My teammates built the AI coach with Qwen through Vercel AI Gateway.</p>
+  </section>
+
+  <nav class="wrap cs-next" aria-label="Next">
+    <a class="back" href="./#work">← All entrances</a>
+    <a class="next-sign sign" href="argus.html"><span class="tabtext">Next entrance</span><span class="big">Argus Farm Stop →</span></a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img class="seal" src="images/seal.png" alt="" width="256" height="256"><span>Tina Wu Chao</span></a>
+    <span>© 2026 · The watercolor images on this site were made with ChatGPT</span>
+  </div>
+</footer>
+
+<script src="js/site.js?v=20261111c"></script>
+</body>
+</html>
