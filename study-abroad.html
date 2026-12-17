@@ -94,11 +94,11 @@
   <div class="wrap">
     <figure class="shot sb-cover">
       <div class="sa-phones">
-        <a class="shot-mat zoom" style="--w:230px" href="images/sa-final-program.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-program-top.webp" alt="Program page for Universitat Autònoma de Barcelona: a photo with a save heart, term, credits, estimated cost, language, and an Academic fit for Economics card." width="600" height="1301" loading="lazy"></a>
-        <a class="shot-mat zoom" style="--w:230px" href="images/sa-final-compare.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-compare-top.webp" alt="Compare screen for Barcelona and Madrid, showing program fee, student-median housing and food, estimated semester total, and affordability rating side by side." width="600" height="1301" loading="lazy"></a>
-        <a class="shot-mat zoom" style="--w:230px" href="images/sa-scan-detected.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-scan-detected.webp" alt="Camera view scanning a printed ECON 401 syllabus, with a Course detected · ECON 401 banner." width="600" height="1301" loading="lazy"></a>
+        <a class="shot-mat zoom" style="--w:250px" href="images/sa-ob-welcome.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-ob-welcome.webp" alt="Abroam welcome screen: a Barcelona street photo above the headline Hear from students who’ve been there, three benefits, a Get started button and Sign in with U-M." width="600" height="1300" loading="lazy"></a>
+        <svg class="sa-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 22 C 24 10, 46 30, 70 18 M60 10 L71 18 L61 27" fill="none" stroke="#a64d2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a class="shot-mat zoom" style="--w:250px" href="images/sa-home.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-home.webp" alt="Abroam Home screen: Find your best-fit program, a search field, Recommended for you and Popular with students program cards with photos, and the bottom tab bar." width="600" height="1301" loading="lazy"></a>
       </div>
-      <figcaption>Final screens: a program page, Compare, and scanning a course with the camera. Tap any screen to see all of it.</figcaption>
+      <figcaption>The first open: a welcome screen, then Home, personalized from the student’s answers. I designed the onboarding after the class ended; Home is Brielle’s.</figcaption>
     </figure>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Team of 4. I designed the Program Details and Summary + Reviews screens, moderated a usability session, prepared the file for developer handoff, and led the live demo.</dd></div>
@@ -363,6 +363,29 @@
       <li><i style="background:#087F8C"></i>#087F8C</li>
       <li><i style="background:#E5F2F4"></i>#E5F2F4</li>
       <li><i style="background:#F7FAFC"></i>#F7FAFC</li>
+    </ul>
+  </section>
+
+  <!-- AFTER THE CLASS -->
+  <section class="wrap mile" aria-labelledby="saOb" data-toc="After the class">
+    <span class="sign mile-tab"><span class="tabtext">After the class</span></span>
+    <h2 id="saOb">Designing the first open</h2>
+    <div class="prose"><p>After the semester, I noticed a gap. Brielle’s Home screen says “Based on your profile: Business · Semester · Europe,” but nothing in the app ever asked a new student for that. So I designed a first-run onboarding: a welcome, then three quick questions that feed Home’s “Recommended for you.”</p></div>
+    <figure class="shot">
+      <div class="sa-phones">
+          <figure style="--w:170px"><a class="shot-mat zoom" href="images/sa-ob-welcome.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-ob-welcome.webp" alt="Welcome screen with a Barcelona photo, the headline Hear from students who’ve been there, and a Get started button." width="600" height="1300" loading="lazy"></a><span class="sa-tag">Welcome</span></figure>
+          <figure style="--w:170px"><a class="shot-mat zoom" href="images/sa-ob-major.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-ob-major.webp" alt="Step 1 of 3, What are you studying?, with a search field and major chips, Economics selected." width="600" height="1301" loading="lazy"></a><span class="sa-tag">1 · Major</span></figure>
+          <figure style="--w:170px"><a class="shot-mat zoom" href="images/sa-ob-timing.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-ob-timing.webp" alt="Step 2 of 3, When do you want to go?, with a Fall, Winter, Summer control set to Winter, year chips and length chips." width="600" height="1301" loading="lazy"></a><span class="sa-tag">2 · Timing</span></figure>
+          <figure style="--w:170px"><a class="shot-mat zoom" href="images/sa-ob-priorities.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-ob-priorities.webp" alt="Step 3 of 3, What matters most?, with Total cost, Credits for my major and Taught in English picked, and Spain selected under Where." width="600" height="1301" loading="lazy"></a><span class="sa-tag">3 · Priorities</span></figure>
+          <figure style="--w:170px"><a class="shot-mat zoom" href="images/sa-ob-matches.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-ob-matches.webp" alt="6 programs fit you: a summary of the answers with Edit, the top three matches with city photos, a Tell me about new reviews switch, and Go to Home." width="600" height="1301" loading="lazy"></a><span class="sa-tag">Matches</span></figure>
+      </div>
+      <figcaption>Welcome, three questions, then your matches. Tap any screen to see it larger.</figcaption>
+    </figure>
+    <ul class="markers">
+      <li><span><b>Three questions, not a form.</b> Major, timing, and up to 3 priorities, the same cost, credits, and fit questions from our research.</span></li>
+      <li><span><b>Skip on every step,</b> so nobody is forced through it, and “You can change this anytime in Profile.”</span></li>
+      <li><span><b>A native touch:</b> a switch to get notified when a student reviews a program you saved, one of the 3 phone capabilities from my iOS research.</span></li>
+      <li><span><b>Built from my own iOS components</b> and the team’s final photos, so it matches the rest of the app.</span></li>
     </ul>
   </section>
 
