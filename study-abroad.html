@@ -49,6 +49,89 @@
   .sa-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin: .4rem 0 0; padding: 0; list-style: none; }
   .sa-swatches li { display: flex; align-items: center; gap: 8px; font-size: var(--t-s); font-weight: 600; }
   .sa-swatches i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); display: inline-block; }
+
+  /* ---- drawn explanations ---- */
+  .sa-d-arrow { width: clamp(44px, 6vw, 64px); height: auto; flex: none; }
+  /* the trust gap */
+  .sa-gap { margin: clamp(28px, 4vw, 44px) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(12px, 3vw, 32px); align-items: center; }
+  .sa-gap-side { position: relative; isolation: isolate; padding: clamp(20px, 3vw, 30px); }
+  .sa-gap-side::before { content: ""; position: absolute; inset: -6% -4%; z-index: -1; background: center / 100% 100% no-repeat; opacity: .42; }
+  .sa-gap-side.official::before { background-image: url(images/wash-teal.webp); }
+  .sa-gap-side.peers::before { background-image: url(images/wash-orange.webp); opacity: .5; }
+  .sa-gap-side .hand { margin: 0; color: var(--rust); font-size: 1.5rem; line-height: 1; }
+  .sa-gap-title { margin: .2rem 0 .5rem; font-family: var(--f-display); font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.1; }
+  .sa-gap-side ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 3px; }
+  .sa-gap-mid { display: grid; justify-items: center; gap: 4px; text-align: center; }
+  .sa-gap-q { font-size: 1.45rem; line-height: 1; color: var(--ink-soft); }
+  .sa-gap figcaption { grid-column: 1 / -1; text-align: center; font-size: 1.7rem; color: var(--teal); margin-top: .2rem; }
+  @media (max-width: 700px) { .sa-gap { grid-template-columns: minmax(0, 1fr); } .sa-gap-mid .sa-d-arrow { transform: rotate(90deg); } }
+  /* verified, never located */
+  .sa-keep { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 1.2rem; }
+  .sa-keep-step { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px dashed var(--line); border-radius: 999px; font-size: var(--t-s); font-weight: 600; color: var(--ink-soft); }
+  .sa-pin { width: 16px; height: 16px; }
+  .sa-keep-arrow { font-size: 1.4rem; color: var(--rust); }
+  .sa-keep-badge { position: relative; isolation: isolate; padding: 6px 14px; font-weight: 800; font-size: var(--t-s); color: var(--teal); }
+  .sa-keep-badge::before { content: ""; position: absolute; inset: -6px -8px; z-index: -1; background: url(images/wash-teal.webp) center / 140% 220% no-repeat; opacity: .45; border-radius: 40% 50% 45% 55%; }
+  .sa-keep-drop { flex-basis: 100%; font-size: 1.45rem; color: var(--ink-soft); }
+  .sa-keep-drop s { text-decoration-color: var(--orange); text-decoration-thickness: 3px; }
+  /* participant dots */
+  .sa-dots-block { margin-top: 1.2rem; display: grid; }
+  .sa-dots-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 .6rem; font-size: var(--t-s); color: var(--ink-soft); }
+  .sa-dots-key span { display: inline-flex; align-items: center; gap: 8px; }
+  .sa-dots-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 28px; align-items: center; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .sa-dots-what { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+  .sa-dots-what b { grid-column: 1 / -1; font-weight: 800; }
+  .sa-dots { display: flex; gap: 6px; }
+  .sa-dots i, .sa-dots-key i { display: inline-block; width: 24px; height: 24px; border-radius: 50% 46% 52% 48%; background: center / 260% 260% no-repeat; }
+  .sa-dots i.on.ok, .sa-dots-key i.ok { background-image: url(images/wash-teal.webp); background-color: rgba(59, 103, 109, .55); }
+  .sa-dots i.on.bad, .sa-dots-key i.bad { background-image: url(images/wash-orange.webp); background-color: rgba(226, 112, 58, .7); }
+  .sa-dots i.off { border: 2px dashed rgba(47, 53, 58, .28); }
+  .sa-dots-n { font-weight: 800; color: var(--rust); white-space: nowrap; font-size: var(--t-s); }
+  .sa-dots-row:first-of-type .sa-dots-n { color: var(--teal); }
+  .sa-dots-change { margin: 0; font-weight: 800; color: var(--teal); }
+  .sa-dots-change .hand { font-size: 1.5rem; color: var(--rust); margin-right: 4px; }
+  @media (max-width: 700px) { .sa-dots-row { grid-template-columns: minmax(0, 1fr); } .sa-scale .sa-d-arrow { transform: rotate(90deg); } }
+  /* compare flow */
+  .sa-flow { margin: clamp(28px, 4vw, 40px) 0 0; display: grid; gap: 16px; }
+  .sa-flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 16px; background: rgba(253, 251, 246, .7); border-top: 3px solid var(--teal); }
+  .sa-flow-row.before { border-top: 3px dashed var(--rust); }
+  .sa-flow-tag { flex-basis: 100%; font-weight: 800; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+  .sa-flow-row.before .sa-flow-tag { color: var(--rust); }
+  .sa-chip { padding: 6px 12px; border: 1.5px solid var(--ink); border-radius: 12px 14px 11px 13px; background: #fdfbf6; font-weight: 600; font-size: var(--t-s); }
+  .sa-chip.faint { border-style: dashed; color: var(--ink-soft); font-style: italic; }
+  .sa-chip.tick { border-color: var(--teal); color: var(--teal); font-weight: 800; }
+  .sa-chip.go { position: relative; isolation: isolate; border-color: transparent; color: #fff; font-weight: 800; }
+  .sa-chip.go::before { content: ""; position: absolute; inset: -3px; z-index: -1; background: url(images/wash-teal.webp) center / 160% 300% no-repeat, #2f5d63; border-radius: 12px 14px 11px 13px; }
+  .sa-chip.end { border-style: double; border-width: 3px; }
+  .sa-to { color: var(--rust); font-weight: 800; }
+  .sa-flow-note { flex-basis: 100%; margin-top: 2px; font-size: 1.5rem; line-height: 1; color: var(--rust); }
+  /* affordability scale */
+  .sa-scale { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px clamp(18px, 4vw, 44px); margin: clamp(28px, 4vw, 44px) 0 0; }
+  .sa-scale p { margin: 0; }
+  .sa-scale-before, .sa-scale-after { display: grid; gap: 6px; padding: 16px 20px; background: rgba(253, 251, 246, .7); min-width: min(100%, 260px); }
+  .sa-scale-label { font-family: var(--f-display); font-size: 1.35rem; }
+  .sa-scale-before .sa-scale-label { color: var(--ink-soft); }
+  .stars { color: var(--gold); letter-spacing: .08em; }
+  .sa-scale-q { font-size: 1.5rem; color: var(--rust); line-height: 1; }
+  .sa-scale-bar i { display: block; height: 18px; width: 100%; -webkit-mask: url(images/brush-stroke.png) 0 0 / 100% 100% no-repeat; mask: url(images/brush-stroke.png) 0 0 / 100% 100% no-repeat; background: linear-gradient(90deg, #e2703a, #f0b05a 45%, #3b676d); }
+  .sa-scale-ends { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-xs); font-weight: 800; color: var(--ink-soft); }
+  /* onboarding path */
+  .sa-path { list-style: none; margin: 1.4rem 0 1.6rem; padding: 0; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .sa-path::before { content: ""; position: absolute; left: 10%; right: 10%; top: 34px; border-top: 2px dashed var(--line); }
+  .sa-path li { position: relative; display: grid; justify-items: center; gap: 2px; align-content: start; }
+  .sa-path b { font-weight: 800; line-height: 1.25; margin-top: 6px; }
+  .sa-path li > span:last-child { font-size: var(--t-s); color: var(--ink-soft); line-height: 1.35; }
+  .sa-stone { position: relative; isolation: isolate; display: grid; place-items: center; width: 68px; height: 68px; font-family: var(--f-display); font-size: 1.45rem; }
+  .sa-stone::before { content: ""; position: absolute; inset: -4px; z-index: -1; background: var(--wash) center / 170% 170% no-repeat; opacity: .8; border-radius: 50% 46% 52% 48%; }
+  .sa-path li.end b { color: var(--rust); }
+  @media (max-width: 700px) {
+    .sa-path { grid-template-columns: minmax(0, 1fr); text-align: left; gap: 6px; }
+    .sa-path::before { left: 33px; right: auto; top: 30px; bottom: 30px; border-top: 0; border-left: 2px dashed var(--line); }
+    .sa-path li { grid-template-columns: 68px minmax(0, 1fr); column-gap: 14px; justify-items: start; align-items: center; }
+    .sa-path .sa-stone { grid-row: span 2; }
+    .sa-path b { margin: 0; align-self: end; }
+    .sa-path li > span:last-child { align-self: start; }
+  }
 </style>
 </head>
 <body>
@@ -135,6 +218,23 @@
     <span class="sign mile-tab"><span class="tabtext">Mile 1 · Sit with the problem</span></span>
     <h2 id="sa1">Students trust Michigan for the facts and strangers for the truth</h2>
     <div class="prose"><p>Students start with U-M's official pages, then go looking for someone who actually went. That second search is where they get stuck.</p></div>
+    <figure class="sa-gap" aria-label="Where students look: U-M pages give dates, deadlines and logistics; other students on TikTok, Reddit and among friends give real costs, whether credits transfer, and what living there is like. Abroam puts both in one place.">
+      <div class="sa-gap-side official">
+        <p class="hand">where they start</p>
+        <p class="sa-gap-title">U-M's study abroad pages</p>
+        <ul><li>Dates and deadlines</li><li>Logistics and requirements</li><li>Where you <i>can</i> go</li></ul>
+      </div>
+      <div class="sa-gap-mid" aria-hidden="true">
+        <span class="sa-gap-q hand">but what's it<br>actually like?</span>
+        <svg class="sa-d-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 22 C 24 10, 46 30, 70 18 M60 10 L71 18 L61 27" fill="none" stroke="#a64d2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="sa-gap-side peers">
+        <p class="hand">where they end up</p>
+        <p class="sa-gap-title">TikTok, Reddit, and friends</p>
+        <ul><li>What it really costs</li><li>Whether credits transfer</li><li>What living there is like</li></ul>
+      </div>
+      <figcaption class="hand">Abroam puts both in one place, and shows who's talking.</figcaption>
+    </figure>
     <div class="cs-quote">
       <p class="hand">how might we</p>
       <p>How might we help University of Michigan students find trustworthy, firsthand information from peers when researching and choosing a study abroad program?</p>
@@ -270,6 +370,12 @@
         </div>
         <div>
           <p><b>Verify a review.</b> Reviewers enter what they really spent, then can prove they were there using their photos' location. The review earns a Verified abroad badge, and the app saves only “verified,” never the location.</p>
+          <div class="sa-keep" aria-label="What the app keeps from a verification: only the fact that the review is verified. The photo's location is checked, then dropped.">
+            <span class="sa-keep-step"><svg class="sa-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.1 7-12.5A7 7 0 0 0 5 9.5C5 14.9 12 22 12 22Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>photo location</span>
+            <span class="sa-keep-arrow hand" aria-hidden="true">checked →</span>
+            <span class="sa-keep-badge">✓ Verified abroad</span>
+            <span class="sa-keep-drop hand" aria-hidden="true"><s>your location</s> never saved</span>
+          </div>
           <div class="sa-phones">
             <a class="shot-mat zoom" style="--w:190px" href="images/sa-review-costs.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-review-costs.webp" alt="Step 2 of 3 of writing a review: What did it really cost? Housing, food, transit, weekend trips and phone, with an estimated semester total of about €4,200." width="600" height="1579" loading="lazy"></a>
             <a class="shot-mat zoom" style="--w:190px" href="images/sa-review-verified.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-review-verified.webp" alt="Step 3 of 3: the review text, two Barcelona photos, and a Location verified card that says only verified is saved, never your location." width="600" height="1185" loading="lazy"></a>
@@ -327,16 +433,40 @@
     <span class="sign mile-tab"><span class="tabtext">Mile 5 · Make it work for them</span></span>
     <h2 id="sa6">What testing changed</h2>
     <div class="prose"><p>I ranked what we saw by how many participants ran into it, so the biggest patterns led. Then we built the fixes into the final app.</p></div>
-    <table class="cs-table sa-changed">
-      <caption class="sr-only">Each finding, how many participants it affected, and what we changed</caption>
-      <thead><tr><th scope="col">What we saw</th><th scope="col">How many</th><th scope="col">What we changed</th></tr></thead>
-      <tbody>
-        <tr><td data-label="What we saw">Couldn't find Compare</td><td data-label="How many">4 of 5</td><td data-label="What we changed">Compare lives in Saved now: tick 2 programs, tap Compare</td></tr>
-        <tr><td data-label="What we saw">Wanted more detailed cost information</td><td data-label="How many">4 of 5</td><td data-label="What we changed">Student spending medians on every program, and a cost breakdown on reviews</td></tr>
-        <tr><td data-label="What we saw">Wanted more things to compare</td><td data-label="How many">3 of 5</td><td data-label="What we changed">Compare rebuilt around cost, academic fit, ratings, and logistics</td></tr>
-        <tr><td data-label="What we saw">Couldn't tell if a high cost rating meant expensive or good value</td><td data-label="How many">P5</td><td data-label="What we changed">“Cost” renamed “Affordability,” with a line explaining that 5 means very manageable</td></tr>
-      </tbody>
-    </table>
+    <div class="sa-dots-block">
+      <p class="sa-dots-key" aria-hidden="true"><span><i class="on ok"></i>one student, all good</span><span><i class="on bad"></i>one student who ran into it</span></p>
+      <div class="sa-dots-row" role="group" aria-label="Finished every task: 5 of 5. What we changed: Kept what worked: everyone found the review flow easy">
+        <div class="sa-dots-what"><b>Finished every task</b><span class="sa-dots" aria-hidden="true"><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i><i class="on ok"></i></span><span class="sa-dots-n">5 of 5</span></div>
+        <p class="sa-dots-change"><span class="hand" aria-hidden="true">→</span> Kept what worked: everyone found the review flow easy</p>
+      </div>
+      <div class="sa-dots-row" role="group" aria-label="Couldn’t find Compare: 4 of 5. What we changed: Compare lives in Saved now: tick 2 programs, tap Compare">
+        <div class="sa-dots-what"><b>Couldn’t find Compare</b><span class="sa-dots" aria-hidden="true"><i class="on bad"></i><i class="on bad"></i><i class="on bad"></i><i class="on bad"></i><i class="off bad"></i></span><span class="sa-dots-n">4 of 5</span></div>
+        <p class="sa-dots-change"><span class="hand" aria-hidden="true">→</span> Compare lives in Saved now: tick 2 programs, tap Compare</p>
+      </div>
+      <div class="sa-dots-row" role="group" aria-label="Wanted more detailed cost information: 4 of 5. What we changed: Student spending medians on every program, and a cost breakdown on reviews">
+        <div class="sa-dots-what"><b>Wanted more detailed cost information</b><span class="sa-dots" aria-hidden="true"><i class="on bad"></i><i class="on bad"></i><i class="on bad"></i><i class="on bad"></i><i class="off bad"></i></span><span class="sa-dots-n">4 of 5</span></div>
+        <p class="sa-dots-change"><span class="hand" aria-hidden="true">→</span> Student spending medians on every program, and a cost breakdown on reviews</p>
+      </div>
+      <div class="sa-dots-row" role="group" aria-label="Wanted more things to compare: 3 of 5. What we changed: Compare rebuilt around cost, academic fit, ratings, and logistics">
+        <div class="sa-dots-what"><b>Wanted more things to compare</b><span class="sa-dots" aria-hidden="true"><i class="on bad"></i><i class="on bad"></i><i class="on bad"></i><i class="off bad"></i><i class="off bad"></i></span><span class="sa-dots-n">3 of 5</span></div>
+        <p class="sa-dots-change"><span class="hand" aria-hidden="true">→</span> Compare rebuilt around cost, academic fit, ratings, and logistics</p>
+      </div>
+      <div class="sa-dots-row" role="group" aria-label="Couldn’t tell if a high cost rating meant expensive or good value: 1 of 5 (P5). What we changed: “Cost” renamed “Affordability,” with a line explaining that 5 means very manageable">
+        <div class="sa-dots-what"><b>Couldn’t tell if a high cost rating meant expensive or good value</b><span class="sa-dots" aria-hidden="true"><i class="on bad"></i><i class="off bad"></i><i class="off bad"></i><i class="off bad"></i><i class="off bad"></i></span><span class="sa-dots-n">1 of 5 (P5)</span></div>
+        <p class="sa-dots-change"><span class="hand" aria-hidden="true">→</span> “Cost” renamed “Affordability,” with a line explaining that 5 means very manageable</p>
+      </div>
+    </div>
+    <div class="sa-flow" aria-label="Before: open Saved programs, scroll to the bottom, tap Compare programs, and see 4 rows. After: open Saved, tick 2 programs, tap Compare, and see cost, academic fit, ratings, and logistics.">
+      <div class="sa-flow-row before" aria-hidden="true">
+        <span class="sa-flow-tag">Before</span>
+        <span class="sa-chip">Saved programs</span><span class="sa-to">→</span><span class="sa-chip faint">scroll to the bottom…</span><span class="sa-to">→</span><span class="sa-chip">Compare programs</span><span class="sa-to">→</span><span class="sa-chip end">4 rows</span>
+        <span class="sa-flow-note hand">4 of 5 got lost here</span>
+      </div>
+      <div class="sa-flow-row after" aria-hidden="true">
+        <span class="sa-flow-tag">After</span>
+        <span class="sa-chip">Saved</span><span class="sa-to">→</span><span class="sa-chip tick">✓ Barcelona&nbsp;&nbsp;✓ Madrid</span><span class="sa-to">→</span><span class="sa-chip go">Compare (2)</span><span class="sa-to">→</span><span class="sa-chip end">cost · fit · ratings · logistics</span>
+      </div>
+    </div>
     <figure class="shot">
       <div class="sa-phones">
         <figure style="--w:190px"><a class="shot-mat zoom" href="images/sa-v1-saved.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-v1-saved.webp" alt="Before: Saved Programs with two program cards and a Compare programs button at the bottom of the list." width="600" height="1301" loading="lazy"></a><span class="sa-tag before">Before · Saved</span></figure>
@@ -347,6 +477,20 @@
       </div>
       <figcaption>Before and after testing. Compare moved into Saved and grew from 4 rows to cost, academic fit, ratings, and logistics. Tap the last screen to see all of it.</figcaption>
     </figure>
+    <div class="sa-scale" aria-label="Before: a Cost rating of 5 stars, where students couldn't tell if 5 meant expensive or good value. After: Affordability, where 5 means very manageable.">
+      <div class="sa-scale-before" aria-hidden="true">
+        <p class="sa-tag before">Before</p>
+        <p class="sa-scale-label">Cost <span class="stars">★★★★★</span></p>
+        <p class="hand sa-scale-q">expensive? or good value?</p>
+      </div>
+      <svg class="sa-d-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 22 C 24 10, 46 30, 70 18 M60 10 L71 18 L61 27" fill="none" stroke="#a64d2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="sa-scale-after" aria-hidden="true">
+        <p class="sa-tag">After</p>
+        <p class="sa-scale-label">Affordability</p>
+        <div class="sa-scale-bar"><i></i></div>
+        <div class="sa-scale-ends"><span>1 · a stretch</span><span>5 · very manageable</span></div>
+      </div>
+    </div>
   </section>
 
   <!-- HANDOFF -->
@@ -371,6 +515,13 @@
     <span class="sign mile-tab"><span class="tabtext">After the class</span></span>
     <h2 id="saOb">Designing the first open</h2>
     <div class="prose"><p>After the semester, I noticed a gap. Brielle’s Home screen says “Based on your profile: Business · Semester · Europe,” but nothing in the app ever asked a new student for that. So I designed a first-run onboarding: a welcome, then three quick questions that feed Home’s “Recommended for you.”</p></div>
+    <ol class="sa-path" aria-label="Onboarding: a welcome, then three questions (major, timing, and what matters most), then 6 programs that fit you on Home.">
+      <li><span class="sa-stone" style="--wash:url(images/wash-teal.webp)">Hi</span><b>Welcome</b><span>Hear from students who've been there</span></li>
+      <li><span class="sa-stone" style="--wash:url(images/wash-gold.webp)">1</span><b>Your major</b><span>Economics</span></li>
+      <li><span class="sa-stone" style="--wash:url(images/wash-gold.webp)">2</span><b>When</b><span>Winter</span></li>
+      <li><span class="sa-stone" style="--wash:url(images/wash-gold.webp)">3</span><b>What matters</b><span>Total cost, credits, English</span></li>
+      <li class="end"><span class="sa-stone" style="--wash:url(images/wash-orange.webp)">6</span><b>Programs fit you</b><span>Straight into Recommended for you</span></li>
+    </ol>
     <figure class="shot">
       <div class="sa-phones">
           <figure style="--w:170px"><a class="shot-mat zoom" href="images/sa-ob-welcome.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-ob-welcome.webp" alt="Welcome screen with a Barcelona photo, the headline Hear from students who’ve been there, and a Get started button." width="600" height="1300" loading="lazy"></a><span class="sa-tag">Welcome</span></figure>
