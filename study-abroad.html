@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abroam case study · Tina Wu Chao</title>
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16.png?v=3">
+<link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png?v=3">
+<meta name="description" content="Abroam, a native iOS app where University of Michigan students find, compare, and review study abroad programs, with real costs, academic fit, and reviews from students who went.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tina Wu Chao">
+<meta property="og:title" content="Abroam · a UX case study by Tina Wu Chao">
+<meta property="og:description" content="A native iOS app where U-M students find, compare, and review study abroad programs, with real costs, academic fit, and reviews from students who went.">
+<meta property="og:url" content="https://tinawuchao.com/study-abroad.html">
+<meta property="og:image" content="https://tinawuchao.com/images/og/study-abroad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abroam case study: three iPhone screens from the app">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nanum+Pen+Script&family=Overpass:ital,wght@0,400;0,600;0,800;1,400&display=swap">
+<link rel="stylesheet" href="css/site.css?v=20261111d">
+<style>
+  .sa-phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 3vw, 40px); flex-wrap: wrap; }
+  .sa-phones .shot-mat { flex: 0 1 var(--w, 210px); min-width: 0; }
+  .sa-phones .shot-mat::before { width: 60px; height: 22px; top: -10px; }
+  .sa-phones figure { margin: 0; flex: 0 1 var(--w, 210px); min-width: 0; display: grid; gap: 8px; }
+  .sa-phones figure .shot-mat { flex: none; }
+  @media (max-width: 640px) {
+    .sa-phones { gap: 14px; }
+    .sa-phones > .shot-mat, .sa-phones > figure { flex: 0 1 calc(50% - 7px); }
+  }
+  .sa-tag { font-weight: 800; font-size: var(--t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); text-align: center; }
+  .sa-tag.before { color: var(--ink-soft); }
+  .sa-mine { margin-top: clamp(28px, 4vw, 40px); }
+  .sa-why td:nth-child(2), .sa-changed td:nth-child(3) { font-weight: 800; color: var(--teal); }
+  .sa-why td:nth-child(3) { color: var(--ink-soft); }
+  .sa-changed td:nth-child(2) { font-weight: 800; color: var(--rust); white-space: nowrap; }
+  .sa-results td:first-child { font-weight: 800; }
+  .sa-results td:first-child span { display: block; font-weight: 400; color: var(--ink-soft); font-size: var(--t-s); }
+  .sa-results td:nth-child(2) { color: var(--teal); font-weight: 800; white-space: nowrap; }
+  .sa-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .sa-insights { grid-template-columns: 1fr; } }
+  .sa-arrow { flex: 0 0 auto; width: clamp(36px, 6vw, 64px); align-self: center; }
+  @media (max-width: 640px) { .sa-arrow { display: none; } }
+  .sa-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin: .4rem 0 0; padding: 0; list-style: none; }
+  .sa-swatches li { display: flex; align-items: center; gap: 8px; font-size: var(--t-s); font-weight: 600; }
+  .sa-swatches i { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); display: inline-block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc-road" x="-15%" y="-2%" width="130%" height="104%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="10" xChannelSelector="R" yChannelSelector="G" result="wet"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.25" result="grainA"/>
+      <feComposite in="wet" in2="grainA" operator="in" result="mottled"/>
+      <feGaussianBlur in="mottled" stdDeviation=".5"/>
+    </filter>
+    <symbol id="arrow-out" viewBox="0 0 16 16"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="./"><img class="seal" src="images/seal.png" alt="" width="256" height="256"><span>Tina Wu Chao</span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="./#work" aria-current="true">Work</a></li>
+    <li><a href="./#process">Process</a></li>
+    <li><a href="./#studio">Studio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="Tina-Chao-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></li>
+    <li><a class="hello" href="./#contact">Say hello</a></li>
+  </ul>
+</nav>
+
+<main id="study-abroad" class="view subpage cs">
+  <header class="wrap cs-head" data-toc="Overview">
+    <a class="back" href="./#work">← Back to all entrances</a>
+    <div class="entry-sign">
+      <span class="sign tab"><span class="tabtext">Team project · 2026</span></span>
+      <span class="sign"><span class="big">Abroam</span></span>
+    </div>
+    <h1 class="cs-title">Hearing from students who've actually been there</h1>
+    <p class="cs-lede">A native iOS app where University of Michigan students find, compare, and review study abroad programs, with real costs, academic fit, and reviews from students who went.</p>
+  </header>
+
+  <div class="wrap">
+    <figure class="shot sb-cover">
+      <div class="sa-phones">
+        <a class="shot-mat zoom" style="--w:230px" href="images/sa-final-program.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-program-top.webp" alt="Program page for Universitat Autònoma de Barcelona: a photo with a save heart, term, credits, estimated cost, language, and an Academic fit for Economics card." width="600" height="1301" loading="lazy"></a>
+        <a class="shot-mat zoom" style="--w:230px" href="images/sa-final-compare.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-compare-top.webp" alt="Compare screen for Barcelona and Madrid, showing program fee, student-median housing and food, estimated semester total, and affordability rating side by side." width="600" height="1301" loading="lazy"></a>
+        <a class="shot-mat zoom" style="--w:230px" href="images/sa-scan-detected.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-scan-detected.webp" alt="Camera view scanning a printed ECON 401 syllabus, with a Course detected · ECON 401 banner." width="600" height="1301" loading="lazy"></a>
+      </div>
+      <figcaption>Final screens: a program page, Compare, and scanning a course with the camera. Tap any screen to see all of it.</figcaption>
+    </figure>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Team of 4. I designed the Program Details and Summary + Reviews screens, moderated a usability session, prepared the file for developer handoff, and led the live demo.</dd></div>
+      <div><dt>When</dt><dd>Class project · November to December 2026 · SI 407 Advanced Design</dd></div>
+      <div><dt>Platform</dt><dd>Native iOS (iPhone), built with iOS components</dd></div>
+      <div><dt>Tools</dt><dd>Paper sketches, Figma, Figma Slides, Canva</dd></div>
+    </dl>
+    <p class="cs-links">
+      <a href="https://www.figma.com/design/oWYVBOsSYlBuLqSHOKJqhY/SI-407-Final-Project--Study-Abroad--Copy-?node-id=1-2" target="_blank" rel="noopener">Figma file ↗</a>
+    </p>
+
+    <section class="inshort" aria-label="In short">
+      <div><p class="hand">the problem</p><p>U-M's study abroad pages cover dates and logistics. What students really want to know, like what it costs, whether credits transfer, and what living there is like, is scattered across TikTok, Reddit, and friends.</p></div>
+      <div><p class="hand">what we did</p><p>Interviews with students who'd gone abroad, sketches and iOS wireframes, a clickable prototype, and a moderated usability test with 5 students.</p></div>
+      <div><p class="hand">the result</p><p>All 5 finished every task, but 4 of 5 struggled to find Compare and 4 of 5 wanted more cost detail. We moved Compare into Saved and rebuilt it around cost and credits.</p></div>
+    </section>
+
+    <div class="cs-quote cs-thesis">
+      <p class="hand">overview</p>
+      <p>Official pages tell students where they can go. Other students tell them what it's actually like.</p>
+    </div>
+
+    <dl class="myrole-grid sa-mine">
+      <div><dt>What I designed</dt><dd>The Program Details and Summary + Reviews screens, plus iOS wireframes of the whole flow that the team used as its starting point.</dd></div>
+      <div><dt>What I handed off</dt><dd>Linked spacing, color, and text to design tokens, standardized layer names, and built the Mini Handoff Spec page: epics, user stories, and tokens.</dd></div>
+      <div><dt>What I polished</dt><dd>Fixed prototype links, added city photography across the app, and lined the slides up with the final design.</dd></div>
+      <div><dt>What I presented</dt><dd>Made the next-sprint and live demo slides, wrote the demo script, and led the live prototype demo.</dd></div>
+    </dl>
+  </div>
+
+  <!-- MILE 1 -->
+  <section class="wrap mile" aria-labelledby="sa1">
+    <span class="sign mile-tab"><span class="tabtext">Mile 1 · Sit with the problem</span></span>
+    <h2 id="sa1">Students trust Michigan for the facts and strangers for the truth</h2>
+    <div class="prose"><p>Students start with U-M's official pages, then go looking for someone who actually went. That second search is where they get stuck.</p></div>
+    <div class="cs-quote">
+      <p class="hand">how might we</p>
+      <p>How might we help University of Michigan students find trustworthy, firsthand information from peers when researching and choosing a study abroad program?</p>
+    </div>
+    <div class="aside-card honest sb-scope">
+      <p class="hand">what made this one different</p>
+      <dl>
+        <div><dt>Native, not responsive</dt><dd>We built with iOS components, so tab bars, navigation stacks, and segmented controls had to work the way iPhone users already expect. We also used the phone itself: the camera and location.</dd></div>
+        <div><dt>Designing for trust</dt><dd>A review app only works if people believe the reviews. Who wrote a review mattered as much as what it said.</dd></div>
+        <div><dt>A team split by screens</dt><dd>We mapped the flow together, then each person took screens: Brielle took Home, Maria took Search and Results, Sajjad took Saved and Completed trips, and I took Program and Summary + Reviews.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- MILE 2 -->
+  <section class="wrap mile" aria-labelledby="sa2">
+    <span class="sign mile-tab"><span class="tabtext">Mile 2 · Listen to real people</span></span>
+    <h2 id="sa2">We talked to students in the middle of the search</h2>
+    <ul class="methods">
+      <li><b>Semi-structured interviews</b><span>Students back from a program: what they wished they knew, and what peer advice they could find.</span></li>
+      <li><b>Contextual inquiry</b><span>Planned with students researching now, to see where they switch from U-M pages to social media and where they get stuck.</span></li>
+      <li><b>Product vision board and affinity mapping</b><span>To turn what we heard into needs and requirements.</span></li>
+    </ul>
+    <p class="hand heard-label">what I heard</p>
+    <ul class="stickies two" aria-label="What students told us">
+      <li class="sticky s1" style="--r:-1.2deg"><p>“Someone just saying ‘Barcelona was amazing’ doesn't really help me.”</p><span class="sticky-cite">Economics senior, back from Barcelona</span></li>
+      <li class="sticky s3" style="--r:1deg"><p>“I wish I had a more realistic idea of money.”</p><span class="sticky-cite">Same student</span></li>
+    </ul>
+    <p class="sticky-src">Team interviews, November 2026</p>
+  </section>
+
+  <!-- MILE 3 -->
+  <section class="wrap mile" aria-labelledby="sa3">
+    <span class="sign mile-tab"><span class="tabtext">Mile 3 · Find the insight</span></span>
+    <h2 id="sa3">Three questions decide where students go</h2>
+    <ol class="six">
+      <li><b>What will it really cost?</b><span>Not just the program fee: housing, food, travel, and weekly spending.</span></li>
+      <li><b>Will it work for my major?</b><span>Which courses count, which credits transfer, the host university, housing, and language.</span></li>
+      <li><b>Can I trust who's telling me?</b><span>Students wanted the reviewer's program, semester, major, and housing before believing a review.</span></li>
+    </ol>
+    <ul class="prio" aria-label="How we narrowed the app">
+      <li><span class="prio-tag">Focus</span><b>Discover → Details → Save → Compare</b><span>The flow where students move from exploring to deciding</span></li>
+      <li><span class="prio-tag">Focus</span><b>Plans apart from past trips</b><span>Saved programs stay separate from completed programs and reviews</span></li>
+      <li><span class="prio-tag">Focus</span><b>Cost, academics, and experience up front</b><span>On every program page and in every comparison</span></li>
+    </ul>
+    <div class="subblock">
+      <h3>Mapping the app before drawing screens</h3>
+      <div class="split even">
+        <figure class="shot"><a class="shot-mat zoom" href="images/sa-product-map.webp" target="_blank" rel="noopener" title="Open the full-size product map"><img src="images/sa-product-map.webp" alt="Product map: Home, Filters, Results, Selected Result, and Personal, with Personal branching into Saved Programs and Review." width="592" height="398" loading="lazy"></a><figcaption>Product map: what lives on each screen. Personal splits into Saved programs and Reviews.</figcaption></figure>
+        <figure class="shot"><a class="shot-mat zoom" href="images/sa-flow.webp" target="_blank" rel="noopener" title="Open the full-size flow chart"><img src="images/sa-flow.webp" alt="Flow chart: from Home, search by name or filters to Results, select a program, save it with the heart, or look at Summary and reviews and filter them by tags. A second path goes from the person icon to saved programs and leaving a review." width="1584" height="992" loading="lazy"></a><figcaption>Our first user flow: find and judge a program on the right, manage saved programs and reviews on the left.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE DESIGN -->
+  <section class="wrap mile" aria-labelledby="sa4" data-toc="The design">
+    <span class="sign mile-tab"><span class="tabtext">The design</span></span>
+    <h2 id="sa4">The two screens where students decide what to trust</h2>
+
+    <article class="concept">
+      <h3><span class="num">Native research</span>Learning iOS before designing for it</h3>
+      <p>Before we designed, I studied Apple's Human Interface Guidelines and picked 8 patterns that fit our interviews: a tab bar with a search tab, a search field, a navigation stack, a segmented control, review cards, a filter sheet, a context menu, and a cost chart. I also proposed 3 phone capabilities: the camera with Live Text, location, and notifications. The camera and location both made it into the final app.</p>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Sketches</span>One sheet, four owners</h3>
+      <p>We sketched the whole app on one sheet, then split it up. My frames were Program and Summary + Reviews, on the right.</p>
+      <figure class="shot"><a class="shot-mat zoom" href="images/sa-sketches.webp" target="_blank" rel="noopener" title="Open the full-size sketches"><img src="images/sa-sketches.webp" alt="A notebook page of pencil sketches: Home, Search options, Results, and Program across the top; Saved, Completed, and Summary + Reviews below, with arrows for clicking the person icon and leaving a review." width="1400" height="1115" loading="lazy"></a><figcaption>Our team's paper sketches. Top row: Home, Search options, Results, and my Program frame. Bottom row: Saved, Completed, and my Summary + Reviews frame.</figcaption></figure>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Mid-fidelity</span>The whole flow in iOS, before any photos or color</h3>
+      <p>To get everyone onto iOS quickly, I used AI to turn the whole sketch sheet into grayscale iOS wireframes with starter components. I made two rows: a baseline that follows our sketches, and an “ideas” row with changes tied to our research, each with notes. I shared them with my teammates, who gave them to their own AI tools to build their screens, so all four of us started from the same base.</p>
+      <figure class="shot"><a class="shot-mat zoom" href="images/sa-midfi-flow.webp" target="_blank" rel="noopener" title="Open the full-size wireframes"><img src="images/sa-midfi-flow.webp" alt="Nine grayscale iOS wireframes in a row: Home, Search with filters, Results, Program with the heart in the nav bar, Program with the heart on the photo, Summary + Reviews, Leave a review, Profile Saved, and Profile Completed." width="3905" height="978" loading="lazy"></a><figcaption>Baseline flow, built from our sketches: Home, Search, Results, Program (heart in the nav bar, then on the photo), Summary + Reviews, Leave a review, and Profile’s Saved and Completed tabs. The sketch’s Menu tab became iOS’s More tab.</figcaption></figure>
+      <figure class="shot"><a class="shot-mat zoom" href="images/sa-midfi-ideas.webp" target="_blank" rel="noopener" title="Open the full-size wireframes"><img src="images/sa-midfi-ideas.webp" alt="Eight grayscale iOS wireframes with research-backed ideas: Home with For your major picks, Search with semester and cost filters, Results with Compare checkboxes, Program with quick facts and rating bars, Summary + Reviews with topic chips and an Only my major toggle, a step-by-step review with weekly spending, Profile Saved with a side-by-side compare, and Profile Completed with a review prompt." width="3476" height="1332" loading="lazy"></a><figcaption>Ideas to consider: “Major match” tags, a total-cost filter, Verified U-M badges, a step-by-step review that asks for weekly spending, and Compare inside Saved.</figcaption></figure>
+      <div class="split sb-drove">
+        <div class="aside-card">
+          <p class="hand">an idea testing proved right</p>
+          <p>One idea put Compare right inside Saved. The version we tested kept Compare separate, and 4 of 5 participants couldn't find it. P3 said “I'd expect saved stuff to be in my profile.” The final app moved Compare into Saved.</p>
+        </div>
+        <figure class="shot" style="margin:0"><a class="shot-mat zoom" style="max-width:200px;margin-inline:auto" href="images/sa-midfi-idea-compare.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-midfi-idea-compare.webp" alt="Grayscale Profile wireframe on the Saved tab with a List and Compare toggle, showing Barcelona and Madrid side by side: rating, estimated cost, term, academics, housing, culture, your note, and Ask a student." width="393" height="891" loading="lazy"></a></figure>
+      </div>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Program page</span>From my sketch to the final screen</h3>
+      <p>Moving my sketch into iOS, I made two changes I could defend: I shifted search so there was room for a Home button, letting people reset the flow, and moved navigation to the bottom so it took less space and the options were easier to see. The final screen kept the wireframe's structure and filled it with what testing asked for.</p>
+      <figure class="shot">
+        <div class="sa-phones">
+          <figure style="--w:150px"><a class="shot-mat zoom" href="images/sa-sketch-mine.webp" target="_blank" rel="noopener" title="Open the full-size sketch"><img src="images/sa-sketch-mine.webp" alt="My pencil sketches of the Program screen, with a photo, text lines, a heart and a View Reviews button, and below it the Summary + Reviews screen with starred review rows and a Leave review button." width="420" height="1270" loading="lazy"></a><span class="sa-tag before">My sketch</span></figure>
+          <figure style="--w:200px"><a class="shot-mat zoom" href="images/sa-wire-program.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-wire-program-top.webp" alt="My grayscale iOS wireframe of the program page: a photo placeholder with a heart, Term, Credits, Est. cost and Housing chips, a summary, rating bars for Cost, Academics, Housing and Culture, and a review card showing Major · Term · Housing." width="600" height="1301" loading="lazy"></a><span class="sa-tag before">My wireframe</span></figure>
+          <figure style="--w:200px"><a class="shot-mat zoom" href="images/sa-v1-program.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-v1-program.webp" alt="The version we tested: a teal Barcelona banner, term and credits, a short About paragraph, a Student perspectives card, and Save program and Read reviews buttons." width="600" height="1301" loading="lazy"></a><span class="sa-tag before">Version we tested</span></figure>
+          <figure style="--w:200px"><a class="shot-mat zoom" href="images/sa-final-program.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-program-top.webp" alt="The final program page for UAB Barcelona: a photo with the save heart, Term, Credits, Est. cost and Taught in chips, and an Academic fit for Economics card." width="600" height="1301" loading="lazy"></a><span class="sa-tag">Final</span></figure>
+        </div>
+        <figcaption>The program page, start to finish. Tap the final screen to see what students spent and the reviews below.</figcaption>
+      </figure>
+      <table class="cs-table sa-why">
+        <caption class="sr-only">Decisions on the program page, and why</caption>
+        <thead><tr><th scope="col">Decision</th><th scope="col">On screen</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Decision">Navigation at the bottom</td><td data-label="On screen">Tab bar: Home, Search, Saved, Profile</td><td data-label="Why">Takes less space, keeps options visible · iOS convention</td></tr>
+          <tr><td data-label="Decision">A way back to the start</td><td data-label="On screen">Search moved to make room for Home</td><td data-label="Why">Lets people reset the flow</td></tr>
+          <tr><td data-label="Decision">Save where you're looking</td><td data-label="On screen">Heart on the program photo</td><td data-label="Why">Familiar from shopping apps; I mocked a nav-bar version too so the team could compare</td></tr>
+          <tr><td data-label="Decision">Answer “will this work for me?” first</td><td data-label="On screen">Quick facts and an Academic fit card</td><td data-label="Why">Interviews and testing: credits and cost decide</td></tr>
+          <tr><td data-label="Decision">Show real spending</td><td data-label="On screen">“What students spent,” median of 28 reviews</td><td data-label="Why">“I wish I had a more realistic idea of money”</td></tr>
+          <tr><td data-label="Decision">Context on every review</td><td data-label="On screen">Major · term · housing, plus a Verified abroad badge</td><td data-label="Why">Interviews: context builds trust</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Reviews</span>Filter to students like you</h3>
+      <p>My wireframe had topic chips, an “Only my major” toggle, and room for weekly spending on each review. In the final screen, that toggle became “Econ majors only,” and each review got a cost breakdown you can open.</p>
+      <figure class="shot">
+        <div class="sa-phones">
+          <figure style="--w:230px"><a class="shot-mat zoom" href="images/sa-wire-reviews.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-wire-reviews-top.webp" alt="My grayscale Summary + Reviews wireframe: chips for All, Housing, Classes, Budget and Travel, an Only my major toggle, an overall rating card, and review cards with Major · Term · Housing and a Weekly spend placeholder." width="600" height="1301" loading="lazy"></a><span class="sa-tag before">My wireframe</span></figure>
+          <svg class="sa-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 22 C 24 10, 46 30, 70 18 M60 10 L71 18 L61 27" fill="none" stroke="#a64d2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <figure style="--w:230px"><a class="shot-mat zoom" href="images/sa-final-reviews.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-reviews-top.webp" alt="The final Student reviews screen for Barcelona: 4.8 from 37 U-M students, 21 verified abroad, topic chips, an Econ majors only toggle, and a review from an Economics student with a Verified abroad badge and a cost breakdown." width="600" height="1301" loading="lazy"></a><span class="sa-tag">Final</span></figure>
+        </div>
+        <figcaption>Reviews, wireframe to final. Tap the final screen to see a cost breakdown opened.</figcaption>
+      </figure>
+    </article>
+
+    <article class="concept">
+      <h3><span class="num">Using the phone</span>Two features only a native app can do</h3>
+      <div class="split even">
+        <div>
+          <p><b>Scan a course.</b> Point the camera at a U-M syllabus. On-device text recognition finds the course, then lists programs abroad with an equivalent, and how many U-M students got it approved.</p>
+          <div class="sa-phones">
+            <a class="shot-mat zoom" style="--w:190px" href="images/sa-scan-detected.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-scan-detected.webp" alt="Camera scanning a printed ECON 401 syllabus with a Course detected banner." width="600" height="1301" loading="lazy"></a>
+            <a class="shot-mat zoom" style="--w:190px" href="images/sa-scan-match.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-scan-match-top.webp" alt="Course match results: 6 programs in Spain offer ECON 401, with Equivalent and Likely badges and how many U-M students were approved." width="600" height="1301" loading="lazy"></a>
+          </div>
+        </div>
+        <div>
+          <p><b>Verify a review.</b> Reviewers enter what they really spent, then can prove they were there using their photos' location. The review earns a Verified abroad badge, and the app saves only “verified,” never the location.</p>
+          <div class="sa-phones">
+            <a class="shot-mat zoom" style="--w:190px" href="images/sa-review-costs.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-review-costs.webp" alt="Step 2 of 3 of writing a review: What did it really cost? Housing, food, transit, weekend trips and phone, with an estimated semester total of about €4,200." width="600" height="1579" loading="lazy"></a>
+            <a class="shot-mat zoom" style="--w:190px" href="images/sa-review-verified.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-review-verified.webp" alt="Step 3 of 3: the review text, two Barcelona photos, and a Location verified card that says only verified is saved, never your location." width="600" height="1185" loading="lazy"></a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- TESTING -->
+  <section class="wrap mile" aria-labelledby="sa5">
+    <span class="sign mile-tab"><span class="tabtext">Mile 4 · Admit what I got wrong</span></span>
+    <h2 id="sa5">Everyone finished, but not everyone found it easy</h2>
+    <dl class="cs-meta sb-plan">
+      <div><dt>Goal</dt><dd>Can students explore a program, compare their options, and manage the programs and reviews they've already done?</dd></div>
+      <div><dt>Method</dt><dd>About 20-minute moderated think-aloud sessions on an iPhone prototype, with a note-taker and screen recording</dd></div>
+      <div><dt>Participants</dt><dd>5 college students (I moderated P5)</dd></div>
+      <div><dt>Measures</dt><dd>Task completion, where people hesitated, what they said</dd></div>
+    </dl>
+    <table class="cs-table sa-results">
+      <caption class="sr-only">Results for each task</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Completed</th><th scope="col">Where people slowed down</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Task">1 · Explore a program<span>Find Barcelona, its term and credits, and its reviews</span></td><td data-label="Completed">5 of 5</td><td data-label="Where people slowed down">P2 and P3 hesitated briefly looking for the reviews.</td></tr>
+        <tr><td data-label="Task">2 · Save and compare<span>Save Barcelona, find saved programs, compare it with Madrid</span></td><td data-label="Completed">5 of 5</td><td data-label="Where people slowed down">4 of 5 had trouble finding Compare. P4 saw two saved lists with different counts.</td></tr>
+        <tr><td data-label="Task">3 · Manage past experiences<span>Find completed programs, edit a review, start a new one</span></td><td data-label="Completed">5 of 5</td><td data-label="Where people slowed down">The easiest task for everyone.</td></tr>
+      </tbody>
+    </table>
+    <p class="hand heard-label">what I heard</p>
+    <ul class="stickies two" aria-label="What participants said">
+      <li class="sticky s2" style="--r:-1deg"><p>“I'd expect saved stuff to be in my profile.”</p><span class="sticky-cite">P3, looking for saved programs</span></li>
+      <li class="sticky s1" style="--r:1.2deg"><p>“4.8 vs 4.7 is basically the same.”</p><span class="sticky-cite">P4, on the comparison table</span></li>
+    </ul>
+    <div class="split even">
+      <div class="aside-card">
+        <p class="hand">what's working</p>
+        <ul>
+          <li>Everyone found the Saved and Completed tabs in Profile and the review flow easy.</li>
+          <li>The rating categories and reviewer details (major, housing) were what people trusted most.</li>
+        </ul>
+      </div>
+      <div class="aside-card honest">
+        <p class="hand">reading the results honestly</p>
+        <ul>
+          <li>“5 of 5 completed” hides real friction on Compare.</li>
+          <li>Some friction came from our prototype, not the design: a broken link on Compare in two sessions, ratings that didn't match across screens, and a wrong back button.</li>
+          <li>The audio in my session (P5) didn't record, so P5's findings come from my notes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT CHANGED -->
+  <section class="wrap mile" aria-labelledby="sa6">
+    <span class="sign mile-tab"><span class="tabtext">Mile 5 · Make it work for them</span></span>
+    <h2 id="sa6">What testing changed</h2>
+    <div class="prose"><p>I ranked what we saw by how many participants ran into it, so the biggest patterns led. Then we built the fixes into the final app.</p></div>
+    <table class="cs-table sa-changed">
+      <caption class="sr-only">Each finding, how many participants it affected, and what we changed</caption>
+      <thead><tr><th scope="col">What we saw</th><th scope="col">How many</th><th scope="col">What we changed</th></tr></thead>
+      <tbody>
+        <tr><td data-label="What we saw">Couldn't find Compare</td><td data-label="How many">4 of 5</td><td data-label="What we changed">Compare lives in Saved now: tick 2 programs, tap Compare</td></tr>
+        <tr><td data-label="What we saw">Wanted more detailed cost information</td><td data-label="How many">4 of 5</td><td data-label="What we changed">Student spending medians on every program, and a cost breakdown on reviews</td></tr>
+        <tr><td data-label="What we saw">Wanted more things to compare</td><td data-label="How many">3 of 5</td><td data-label="What we changed">Compare rebuilt around cost, academic fit, ratings, and logistics</td></tr>
+        <tr><td data-label="What we saw">Couldn't tell if a high cost rating meant expensive or good value</td><td data-label="How many">P5</td><td data-label="What we changed">“Cost” renamed “Affordability,” with a line explaining that 5 means very manageable</td></tr>
+      </tbody>
+    </table>
+    <figure class="shot">
+      <div class="sa-phones">
+        <figure style="--w:190px"><a class="shot-mat zoom" href="images/sa-v1-saved.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-v1-saved.webp" alt="Before: Saved Programs with two program cards and a Compare programs button at the bottom of the list." width="600" height="1301" loading="lazy"></a><span class="sa-tag before">Before · Saved</span></figure>
+        <figure style="--w:190px"><a class="shot-mat zoom" href="images/sa-v1-compare.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-v1-compare.webp" alt="Before: Compare with four rows: length, language, focus, and review score." width="600" height="1301" loading="lazy"></a><span class="sa-tag before">Before · Compare</span></figure>
+        <svg class="sa-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M4 22 C 24 10, 46 30, 70 18 M60 10 L71 18 L61 27" fill="none" stroke="#a64d2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure style="--w:190px"><a class="shot-mat zoom" href="images/sa-final-saved.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-saved.webp" alt="After: Saved with a Compare lives here now tip, five programs with checkboxes and semester costs, Barcelona and Madrid ticked, and a Compare (2) button." width="600" height="1414" loading="lazy"></a><span class="sa-tag">After · Saved</span></figure>
+        <figure style="--w:190px"><a class="shot-mat zoom" href="images/sa-final-compare.webp" target="_blank" rel="noopener" title="Open the full screen"><img src="images/sa-final-compare-top.webp" alt="After: Compare with Cost rows for program fee, housing, food, semester total and affordability, with Lower and Higher tags." width="600" height="1301" loading="lazy"></a><span class="sa-tag">After · Compare</span></figure>
+      </div>
+      <figcaption>Before and after testing. Compare moved into Saved and grew from 4 rows to cost, academic fit, ratings, and logistics. Tap the last screen to see all of it.</figcaption>
+    </figure>
+  </section>
+
+  <!-- HANDOFF -->
+  <section class="wrap mile" aria-labelledby="saHand" data-toc="Handoff">
+    <h2 id="saHand">I got the file ready for developers</h2>
+    <div class="prose"><p>I linked spacing, colors, and text across the file to design tokens, standardized layer names, and built the Mini Handoff Spec page.</p></div>
+    <ul class="markers">
+      <li><span><b>Design tokens:</b> 4 colors, Inter type, and an 8 / 16 / 24 / 32 spacing scale.</span></li>
+      <li><span><b>Interaction notes:</b> course scan (camera and on-device text recognition), verified reviews (photo location check), and accessibility labels and alt text.</span></li>
+      <li><span><b>Planning:</b> 2 epics, 4 user stories, and 7 motion specs.</span></li>
+    </ul>
+    <ul class="sa-swatches" aria-label="Color tokens">
+      <li><i style="background:#172B3A"></i>#172B3A</li>
+      <li><i style="background:#087F8C"></i>#087F8C</li>
+      <li><i style="background:#E5F2F4"></i>#E5F2F4</li>
+      <li><i style="background:#F7FAFC"></i>#F7FAFC</li>
+    </ul>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="wrap mile" aria-labelledby="saOut" data-toc="Results">
+    <h2 id="saOut">What this project showed</h2>
+    <div class="prose"><p>The core idea held up: students trusted reviews when they could see who wrote them. Testing showed trust isn't enough to decide. Students need cost and credits side by side, so that's what the final app put first.</p><p>Before the final presentation, I fixed the prototype's links, added city photography across the app, and lined the slides up with the final design. Then I wrote the demo script and led the live demo of one student's path: find, scan, compare, review.</p></div>
+    <div class="recs">
+      <div>
+        <p class="hand">next sprint, as I presented it</p>
+        <ul>
+          <li>Retest Compare with 5 students: can they find it and use it now?</li>
+          <li>Build a credit plan: enter courses by name and save the ones you've checked</li>
+        </ul>
+      </div>
+      <div>
+        <p class="hand">what I'd do differently</p>
+        <ul>
+          <li>Click through every task in the prototype the day of testing, so broken links don't blur the results</li>
+          <li>Check that recording works, with audio, before each session starts</li>
+          <li>Test rating labels early, since unclear scales weaken the part people trust most</li>
+        </ul>
+      </div>
+    </div>
+    <p class="still">AI use: I used Claude (Anthropic) to help research iOS patterns, turn our sketches into iOS wireframes and starter components, organize our test notes into recommendations, and draft this write-up. My teammates used those wireframes with their own AI tools to build their screens.</p>
+  </section>
+
+  <nav class="wrap cs-next" aria-label="Next">
+    <a class="back" href="./#work">← All entrances</a>
+    <a class="next-sign sign" href="in2being.html"><span class="tabtext">Back to the first entrance</span><span class="big">in2being →</span></a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img class="seal" src="images/seal.png" alt="" width="256" height="256"><span>Tina Wu Chao</span></a>
+    <span>© 2026 · The watercolor images on this site were made with ChatGPT</span>
+  </div>
+</footer>
+
+<script src="js/site.js?v=20261111c"></script>
+</body>
+</html>

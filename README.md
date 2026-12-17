@@ -11,6 +11,7 @@ A watercolor highway portfolio. Live at https://tinawuchao.com/ (the old address
 | `in2being.html` | in2being case study |
 | `argus.html` | Argus Farm Stop case study |
 | `songbird.html` | Songbird Cafe case study |
+| `study-abroad.html` | Abroam (study abroad app) case study |
 | `lendmate.html` | LendMate Alum case study |
 | `fourth-soil.html` | Fourth Soil Farm case study |
 | `css/site.css` | Styles shared by every page |
