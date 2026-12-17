@@ -82,6 +82,16 @@
   .tt-bar.dn { color: var(--rust); }
   .tt-bar.pl { color: var(--ink-soft); }
   @media (max-width: 560px) { .tt-row { grid-template-columns: 1fr; } }
+
+  /* the watercolor timer in the header: the second hand ticks once a second (script at the end; still with reduced motion) */
+  .tt-dial { position: relative; width: min(100%, 440px); aspect-ratio: 1; margin: 1.6rem 0 0; justify-self: center; }
+  .tt-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .tt-dial-hand { transform: rotate(var(--a)); }
+  .tt-dial.ticking .tt-dial-hand { transition: transform .32s cubic-bezier(.3, 1.9, .55, 1); }
+  @media (max-width: 959px) { .tt-dial { width: min(78%, 340px); } }
+  @media (min-width: 960px) {
+    .cs-head.has-art > .tt-dial { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
+  }
 </style>
 </head>
 <body>
@@ -114,7 +124,7 @@
 </nav>
 
 <main id="tick-tock" class="view subpage cs">
-  <header class="wrap cs-head" data-toc="Overview">
+  <header class="wrap cs-head has-art" data-toc="Overview">
     <a class="back" href="./#work">← Back to all entrances</a>
     <div class="entry-sign">
       <span class="sign tab"><span class="tabtext">Team project · 2026</span></span>
@@ -122,6 +132,53 @@
     </div>
     <h1 class="cs-title">So the last speaker isn't the one who pays for a long intro</h1>
     <p class="cs-lede">A presentation timer for students. Plan a talk section by section, rehearse the handoffs between speakers, and see exactly where the time went, while there's still time to practice.</p>
+    <figure class="tt-dial" style="--a:48deg">
+    <svg class="tt-dial-base" viewBox="-20 -20 640 640" role="img" aria-label="A watercolor timer dial with a ticking second hand">
+  <defs>
+    <filter id="wc-wash" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="26" xChannelSelector="R" yChannelSelector="G" result="wet"/>
+      <feGaussianBlur in="wet" stdDeviation="1.4" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.2" result="grainA"/>
+      <feComposite in="soft" in2="grainA" operator="in"/>
+    </filter>
+    <filter id="wc-edge" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="26" xChannelSelector="R" yChannelSelector="G" result="wet"/>
+      <feGaussianBlur in="wet" stdDeviation="3"/>
+    </filter>
+    <filter id="wc-ink" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="11" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".45"/>
+    </filter>
+    <radialGradient id="wc-gold" cx="44%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#f7d27a"/>
+      <stop offset=".65" stop-color="#f0b05a"/>
+      <stop offset="1" stop-color="#e2913f"/>
+    </radialGradient>
+  </defs>
+  <image href="images/wash-gold.webp" x="-60" y="40" width="720" height="448" opacity=".55" aria-hidden="true"/>
+  <g filter="url(#wc-wash)">
+    <circle cx="300" cy="300" r="250" fill="url(#wc-gold)" opacity=".92"/>
+    <circle cx="292" cy="306" r="236" fill="#f3bf63" opacity=".35"/>
+  </g>
+  <circle cx="300" cy="300" r="247" fill="none" stroke="#c9772f" stroke-width="7" opacity=".35" filter="url(#wc-edge)"/>
+  <g filter="url(#wc-ink)" stroke="#2f353a" stroke-linecap="round" fill="none">
+    <path d="M328.6 27.5L330.1 13.6 M357.0 32.0L359.9 18.3 M384.7 39.4L389.0 26.1 M411.4 49.7L417.1 36.9 M461.1 78.3L469.3 67.0 M483.3 96.4L492.7 86.0 M503.6 116.7L514.0 107.3 M521.7 138.9L533.0 130.7 M550.3 188.6L563.1 182.9 M560.6 215.3L573.9 211.0 M568.0 243.0L581.7 240.1 M572.5 271.4L586.4 269.9 M572.5 328.6L586.4 330.1 M568.0 357.0L581.7 359.9 M560.6 384.7L573.9 389.0 M550.3 411.4L563.1 417.1 M521.7 461.1L533.0 469.3 M503.6 483.3L514.0 492.7 M483.3 503.6L492.7 514.0 M461.1 521.7L469.3 533.0 M411.4 550.3L417.1 563.1 M384.7 560.6L389.0 573.9 M357.0 568.0L359.9 581.7 M328.6 572.5L330.1 586.4 M271.4 572.5L269.9 586.4 M243.0 568.0L240.1 581.7 M215.3 560.6L211.0 573.9 M188.6 550.3L182.9 563.1 M138.9 521.7L130.7 533.0 M116.7 503.6L107.3 514.0 M96.4 483.3L86.0 492.7 M78.3 461.1L67.0 469.3 M49.7 411.4L36.9 417.1 M39.4 384.7L26.1 389.0 M32.0 357.0L18.3 359.9 M27.5 328.6L13.6 330.1 M27.5 271.4L13.6 269.9 M32.0 243.0L18.3 240.1 M39.4 215.3L26.1 211.0 M49.7 188.6L36.9 182.9 M78.3 138.9L67.0 130.7 M96.4 116.7L86.0 107.3 M116.7 96.4L107.3 86.0 M138.9 78.3L130.7 67.0 M188.6 49.7L182.9 36.9 M215.3 39.4L211.0 26.1 M243.0 32.0L240.1 18.3 M271.4 27.5L269.9 13.6" stroke-width="3" opacity=".5"/>
+    <path d="M300.0 32.0L300.0 4.0 M434.0 67.9L448.0 43.7 M532.1 166.0L556.3 152.0 M568.0 300.0L596.0 300.0 M532.1 434.0L556.3 448.0 M434.0 532.1L448.0 556.3 M300.0 568.0L300.0 596.0 M166.0 532.1L152.0 556.3 M67.9 434.0L43.7 448.0 M32.0 300.0L4.0 300.0 M67.9 166.0L43.7 152.0 M166.0 67.9L152.0 43.7" stroke-width="6.5"/>
+    <path class="tt-dial-short" d="M300 300 L 120 360" stroke-width="13"/>
+  </g>
+</svg>
+    <svg class="tt-dial-hand" viewBox="-320 -320 640 640" aria-hidden="true">
+      <g filter="url(#wc-ink)">
+        <path d="M0 18 L0 -238" stroke="#3b676d" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="0" cy="-238" r="14" fill="#3b676d"/>
+        <circle cx="0" cy="0" r="15" fill="#2f353a"/>
+      </g>
+    </svg>
+    </figure>
   </header>
 
   <div class="wrap">
@@ -420,5 +477,24 @@
 </footer>
 
 <script src="js/site.js?v=20261111c"></script>
+<script>
+/* Tick the watercolor timer's second hand once a second, like a real timer. Skipped with reduced motion, paused when the page or dial is out of view. */
+(function () {
+  var dial = document.querySelector('.tt-dial');
+  if (!dial || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var angle = 48, timer = null, onScreen = true;
+  function tick() { angle += 6; dial.style.setProperty('--a', angle + 'deg'); }
+  function run() {
+    var go = onScreen && !document.hidden;
+    if (go && !timer) { dial.classList.add('ticking'); timer = setInterval(tick, 1000); }
+    if (!go && timer) { clearInterval(timer); timer = null; }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { onScreen = e[0].isIntersecting; run(); }).observe(dial);
+  }
+  document.addEventListener('visibilitychange', run);
+  run();
+})();
+</script>
 </body>
 </html>
