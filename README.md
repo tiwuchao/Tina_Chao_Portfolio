@@ -6,11 +6,12 @@ A watercolor highway portfolio. Live at https://tinawuchao.com/ (the old address
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The homepage: hero, the case study cards, the More work tiles (Songbird Cafe, plus Tick-Tock, which links out to the SI 526 team site), the highway, Studio, About in short, and contact |
+| `index.html` | The homepage: hero, the three case study cards (in2being, Tick-Tock, Argus Farm Stop), the More work tiles (Abroam, Songbird Cafe, LendMate Alum), the highway, Studio, About in short, and contact |
 | `about.html` | The About page: gift tags, songs, the record player, Evergreen, photographs |
 | `in2being.html` | in2being case study |
 | `argus.html` | Argus Farm Stop case study |
 | `songbird.html` | Songbird Cafe case study |
+| `tick-tock.html` | Tick-Tock (SI 526 presentation timer) case study |
 | `study-abroad.html` | Abroam (study abroad app) case study |
 | `lendmate.html` | LendMate Alum case study |
 | `fourth-soil.html` | Fourth Soil Farm case study |
@@ -19,6 +20,7 @@ A watercolor highway portfolio. Live at https://tinawuchao.com/ (the old address
 | `images/` | Paintings, photos and case study screens |
 | `images/og/` | The preview pictures shown when a page link is pasted into LinkedIn, Slack or a text |
 | `audio/` | The songs the record player plays |
+| `media/` | The Tick-Tock marketing video and its captions |
 | `Tina-Chao-Resume.pdf` | What every Résumé link opens |
 
 ## Changing words
