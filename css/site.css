@@ -93,6 +93,8 @@ a { color: inherit; }
   -webkit-mask: url("../images/nav-edge.png") 0 0 / 100% 100% no-repeat; mask: url("../images/nav-edge.png") 0 0 / 100% 100% no-repeat; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
 .brand .seal { width: 34px; height: 34px; flex: none; }
+/* on the red bar, the seal sits on a little square of paper, as if stamped there */
+.nav .brand .seal { box-sizing: content-box; padding: 4px; background: #fbf4e6 url("../images/paper.jpg") center / 160px; border-radius: 2px; box-shadow: 0 1px 3px rgba(40, 6, 8, .35); transform: rotate(-3deg); }
 .nav-links { display: flex; align-items: center; gap: clamp(10px, 2vw, 26px); list-style: none; margin: 0; padding: 0; font-weight: 600; font-size: var(--t-s); }
 .nav-links a { text-decoration: none; padding: 6px 2px; background: linear-gradient(currentColor, currentColor) left bottom / 0 3px no-repeat; transition: background-size .3s ease; }
 .nav-links a:hover, .nav-links a[aria-current]:not(.hello) { background-size: 100% 3px; }
