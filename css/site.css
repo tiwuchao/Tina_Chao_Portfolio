@@ -28,7 +28,7 @@
   --gold: #f0b05a;
   --sign: #2f6a55;        /* highway-guide green, painted */
   --cream: #fbf4e6;
-  --seal-red: #9f1a20;  /* the red of the name seal, for the nav bar */
+  --seal-red: #7c2a1e;  /* brick red for the nav bar, a darker cousin of the name seal */
   --line: rgba(47, 53, 58, .16);
 
   --f-display: "Caprasimo", "Cooper Black", "Georgia", serif;
@@ -82,14 +82,14 @@ a { color: inherit; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
   padding: calc(env(safe-area-inset-top, 0px) + 12px) var(--gut-r) 12px var(--gut);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  color: #fff; background: var(--seal-red) url("../images/nav-red-wash.webp") center / cover; box-shadow: none;
+  color: #fff; background: var(--seal-red) url("../images/nav-wash-brick.webp") center / cover; box-shadow: none;
   transition: background .35s ease, color .35s ease, box-shadow .35s ease;
 }
-/* the bar is the red of Tina's name seal, with the seal and text in white */
-.nav.solid { background: var(--seal-red) url("../images/nav-red-wash.webp") center / cover; color: #fff; box-shadow: none; }
+/* the bar is a watercolor brick red, with white text and the seal stamped on paper */
+.nav.solid { background: var(--seal-red) url("../images/nav-wash-brick.webp") center / cover; color: #fff; box-shadow: none; }
 /* a hand-painted, uneven bottom edge under the bar */
 .nav::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none;
-  background: var(--seal-red) url("../images/nav-red-wash.webp") center bottom / 2400px 200px;
+  background: var(--seal-red) url("../images/nav-wash-brick.webp") center bottom / 2400px 200px;
   -webkit-mask: url("../images/nav-edge.png") 0 0 / 100% 100% no-repeat; mask: url("../images/nav-edge.png") 0 0 / 100% 100% no-repeat; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
 .brand .seal { width: 34px; height: 34px; flex: none; }
