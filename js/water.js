@@ -73,6 +73,13 @@ void main(){
     });
     gl.activeTexture(gl.TEXTURE0);
     try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (e) { return fail(); }
+    /* the browser can swap in another cut of the painting when the window changes shape */
+    img.addEventListener('load', () => {
+      if (!gl) return;
+      gl.activeTexture(gl.TEXTURE0); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); size();
+    });
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);   // only the painting needs this; on the wetness map it would erase the water
     gl.uniform1i(U.art, 0); gl.uniform1i(U.wet, 1);
     cv.addEventListener('webglcontextlost', fail);
